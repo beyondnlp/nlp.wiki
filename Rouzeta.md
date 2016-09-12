@@ -109,3 +109,113 @@ LEXICON Vinf
 +V+PastPart:^ed  #;
 +V+PresPart:^ing #;
 ```
+
+
+## 품사정의
+```
+! 부사   : /ac /ad /ai /am
+! 관형사 : /di /dm /dn /du
+! 어미   : /ec /ed /ef /en /ep /ex
+! 감탄사 : /it
+! 체언   : /na /nc /nd /ni /nm /nn /np /nr /ns /nu /nb
+! 조사   : /pa /pc /pd /po /pp /ps /pt /pv /px /pq
+! 용언   : /vb /vi /vj /vx
+! 접사   : /xa /xj /xn /xv
+! 심벌   : /sc /se /sl /sr /sd /su /sy /so
+!
+! 추정   : gs+ (Guesser)
+! 한자   : /nh (체언이면서 한자)
+!
+! 불규칙 : /irrL /irrb /irrd /irrh /irrl /irrs /irru
+!
+! /irrL  : '러' 불규칙 : 이르다, 누르다, 푸르다
+! /irrb  : 'ㅂ' 불규칙
+! /irrd  : 'ㄷ' 불규칙
+! /irrh  : 'ㅎ' 불규칙
+! /irrl  : '르' 불규칙 : 가르다, 고르다, 구르다, 기르다
+! /irrs  : 'ㅅ' 불규칙
+! /irru  : '우' 불규칙 : 푸다
+```
+Multichar_Symbols 멀티바이트 심볼 정의
+```
+Multichar_Symbols   /ac /ad /ai /am         ! 부사
+                    /di /dm /dn /du         ! 관형사
+                    /ec /ed /ef /en /ep /ex ! 어미
+                    /it                     ! 감탄사
+                    /na /nc /nd /ni /nm /nn /np /nr /ns /nu /nb ! 체언
+                    /pa /pc /pd /po /pp /ps /pt /pv /px /pq /pm ! 조사
+                    /vb /vi /vj /vx /vn     ! 용언
+                    /xa /xj /xn /xv         ! 접사
+                    /sc /se /sf /sl /sr /sd /su /sy /so ! 심벌
+                    /nh /ne /un ! 한자 (cHinese, English)
+                    /irrL /irrb /irrd /irrh /irrl /irrs /irru ! 불규칙 코드표
+                    %_ㄴ %_ㄹ %_ㅁ %_ㅂ %_ㅅ  ! 종성으로 시작 (어미, 조사)
+
+```
+Definitions 변하지 않는 심볼 정의
+```
+        Digit       = %0|1|2|3|4|5|6|7|8|9 ;
+        Alphabet    = a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|
+                      A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ;
+        Hanja       =
+               い|う|く|た|ち|で|な|の|ぼ|る|ろ|わ|を|ホ|ム|ヰ|ヱ|ヴ|䌓|一|
+```
+
+## 최상위 ROOT 선언
+* ROOT는 다음의 vertex를 가진다
+
+LEXICON Root
+       ncLexicon ; ! 보통명사
+       nbLexicon ; ! 숫자
+       nrLexicon ; ! 고유명사
+       ...
+** acLexicon  == 접속부사
+고로/ac acNext
+고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
+
+
+
+LEXICON acLexicon ! 접속부사
+고로/ac acNext ;
+곧/ac   acNext ;
+그나/ac acNext ;
+...
+
+
+LEXICON acNext
+     finLexicon ;
+     srLexicon ;
+     ...
+----
+
+```
+LEXICON xvLexicon ! 동사파생접미사
+거리/xv xvNext ;
+당하/xv xvNext ;
+당허/xv xvNext ;
+...
+
+LEXICON naNext
+     xvLexicon ;
+LEXICON naLexicon ! 동작성보통명사
+가가대소/na naNext ;
+가감/na naNext ;
+가격/na naNext ;
+가격인하/na naNext ;
+...
+```
+가격당하다 => 가격 + 당하다 => naLexicon -> naNext -> xvLexicon
+
+
+## korean.lexc : 형태소(vertex)들 간의 관계(edge)를 기술
+
+
+## splithangul.foma : 자소분리
+```
+define SplitHangul  ㄱ -> %_ㄱ%_ .o.
+                    ㄴ -> %_ㄴ%_ .o.
+                    ㄷ -> %_ㄷ%_ .o.
+                    ㄹ -> %_ㄹ%_ .o.
+                    ㅁ -> %_ㅁ%_ .o.
+                    ㅂ -> %_ㅂ%_ .o.
+```
