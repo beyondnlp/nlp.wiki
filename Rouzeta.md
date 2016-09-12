@@ -15,17 +15,17 @@ $A     “Contains” a string from A
 A-B    Subtraction
 ~A     Complement of A
 A.r    Reverse of A
-(A) Optionally A (same as A | 0)
+(A)    Optionally A (same as A | 0)
 ```
 
 #Transducer-related:
 ```
-A:B     Cross-product of A and B
-A .o. B Composition of A and B
-A.i     Invert A
-A.u     Extract upper side (domain) of A
-A.l     Extract lower side (range) of A
-A .P. B Priority union of A and B
+A:B      Cross-product of A and B
+A .o. B  Composition of A and B
+A.i      Invert A
+A.u      Extract upper side (domain) of A
+A.l      Extract lower side (range) of A
+A .P. B  Priority union of A and B
 ```
 
 # Rewrite operations:
@@ -40,10 +40,10 @@ A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 
 # Special symbols:
 ```
-0 or []  Epsilon (the empty string)
-?        The “any” symbol
-.#.      Word boundary in rewrite rules
-[ and ]  Grouping symbols for forcing precedence
-“ “      Reserved symbols need to be escaped by quotes
+0 or []   Epsilon (the empty string)
+?         The “any” symbol
+.#.       Word boundary in rewrite rules
+[ and ]   Grouping symbols for forcing precedence
+“ “       Reserved symbols need to be escaped by quotes
 ```
 
