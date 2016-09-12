@@ -30,12 +30,12 @@ A .P. B Priority union of A and B
 
 # Rewrite operations:
 ```
-A -> B          Rewrite strings in A as B
-A (->) B        Optionally rewrite A as B
-A -> B || C _ D Conditional rewrite of A as B (between C and D)
-[..] -> B || C _ D Insert a single B between C and D
-A -> B , C -> D ,... Multiple simultaneous rewrites (w/ or w/o contexts)
-A -> B ... C    Markup: insert B before and C after A (w/ or w/o contexts)
+A -> B                Rewrite strings in A as B
+A (->) B              Optionally rewrite A as B
+A -> B || C _ D       Conditional rewrite of A as B (between C and D)
+[..] -> B || C _ D    Insert a single B between C and D
+A -> B , C -> D ,...  Multiple simultaneous rewrites (w/ or w/o contexts)
+A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 ```
 
 # Special symbols:
