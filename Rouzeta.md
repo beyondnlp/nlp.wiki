@@ -159,7 +159,7 @@ Definitions 변하지 않는 심볼 정의
                       A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ;
         Hanja       =
                い|う|く|た|ち|で|な|の|ぼ|る|ろ|わ|を|ホ|ム|ヰ|ヱ|ヴ|䌓|一|
-```
+                ```
 
 ## 최상위 ROOT 선언
 * ROOT는 다음의 vertex를 가진다
