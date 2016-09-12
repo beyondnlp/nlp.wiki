@@ -48,3 +48,13 @@ A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 ```
 
 http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:morphtutorial
+```
++N        for nouns
++V        for verbs
++3P       for third person
++Sg       for singular forms
++Pl       for plural forms
++Past     for past tense
++PastPart for past participle
++PresPart for present participle
+```
