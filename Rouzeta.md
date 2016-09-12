@@ -1,16 +1,18 @@
-Rouzeta Home : https://shleekr.github.io/
+* Rouzeta Home : https://shleekr.github.io/
 
-foma download url : http://foma.googlecode.com/
+# Background knowledge
 
-foma notation
-http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
+* foma download url : http://foma.googlecode.com/
 
-explain Rouzeta : https://github.com/dsindex/rouzeta
+* foma notation
+** http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
 
-#  Kyoto Fst Decoder 
+* explain Rouzeta : https://github.com/dsindex/rouzeta
+
+##  Kyoto Fst Decoder 
 kyfd : http://www.phontron.com/kyfd/
 
-# Standard:
+## Standard:
 ```
 A B    Concatenation
 A | B  Union
@@ -34,7 +36,7 @@ A.l      Extract lower side (range) of A
 A .P. B  Priority union of A and B
 ```
 
-# Rewrite operations:
+## Rewrite operations:
 ```
 A -> B                Rewrite strings in A as B
 A (->) B              Optionally rewrite A as B
@@ -44,7 +46,7 @@ A -> B , C -> D ,...  Multiple simultaneous rewrites (w/ or w/o contexts)
 A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 ```
 
-# Special symbols:
+## Special symbols:
 ```
 0 or []   Epsilon (the empty string)
 ?         The “any” symbol
@@ -65,7 +67,7 @@ http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:morphtutorial
 +PresPart for present participle
 ```
 
-# example
+## example
 ## english.lexc
 ```
 !!! english.lexc !!!
