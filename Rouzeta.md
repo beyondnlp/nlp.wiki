@@ -47,3 +47,4 @@ A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 “ “       Reserved symbols need to be escaped by quotes
 ```
 
+http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:morphtutorial
