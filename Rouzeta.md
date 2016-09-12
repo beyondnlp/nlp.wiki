@@ -5,6 +5,7 @@ foma notation
 http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
 
 # Standard:
+```
 A B Concatenation
 A | B Union
 A & B Intersection
@@ -15,6 +16,7 @@ A-B Subtraction
 ~A Complement of A
 A.r Reverse of A
 (A) Optionally A (same as A | 0)
+```
 
 #Transducer-related:
 A:B Cross-product of A and B
