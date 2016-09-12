@@ -159,22 +159,24 @@ Definitions 변하지 않는 심볼 정의
                       A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ;
         Hanja       =
                い|う|く|た|ち|で|な|の|ぼ|る|ろ|わ|を|ホ|ム|ヰ|ヱ|ヴ|䌓|一|
-                ```
+               ...
+```
 
 ## 최상위 ROOT 선언
 * ROOT는 다음의 vertex를 가진다
-
+```
 LEXICON Root
        ncLexicon ; ! 보통명사
        nbLexicon ; ! 숫자
        nrLexicon ; ! 고유명사
        ...
+```
 ** acLexicon  == 접속부사
 고로/ac acNext
 고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
 
 
-
+```
 LEXICON acLexicon ! 접속부사
 고로/ac acNext ;
 곧/ac   acNext ;
