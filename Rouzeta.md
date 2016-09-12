@@ -172,8 +172,8 @@ LEXICON Root
        ...
 ```
 ** acLexicon  == 접속부사
-고로/ac acNext
-고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
+*** 고로/ac acNext
+*** 고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
 
 
 ```
@@ -183,14 +183,11 @@ LEXICON acLexicon ! 접속부사
 그나/ac acNext ;
 ...
 
-
 LEXICON acNext
      finLexicon ;
      srLexicon ;
      ...
-----
 
-```
 LEXICON xvLexicon ! 동사파생접미사
 거리/xv xvNext ;
 당하/xv xvNext ;
@@ -199,6 +196,7 @@ LEXICON xvLexicon ! 동사파생접미사
 
 LEXICON naNext
      xvLexicon ;
+
 LEXICON naLexicon ! 동작성보통명사
 가가대소/na naNext ;
 가감/na naNext ;
@@ -206,7 +204,7 @@ LEXICON naLexicon ! 동작성보통명사
 가격인하/na naNext ;
 ...
 ```
-가격당하다 => 가격 + 당하다 => naLexicon -> naNext -> xvLexicon
+** 가격당하다 => 가격 + 당하다 => naLexicon -> naNext -> xvLexicon
 
 
 ## korean.lexc : 형태소(vertex)들 간의 관계(edge)를 기술
