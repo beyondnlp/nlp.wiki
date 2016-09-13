@@ -175,11 +175,9 @@ LEXICON Root
        nrLexicon ; ! 고유명사
        ...
 ```
-** acLexicon  == 접속부사
-
-*** 고로/ac acNext
-
-*** 고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
+  * acLexicon  == 접속부사
+  * 고로/ac acNext
+  * 고로/ac는 acNext와 edge를 가지는데 acNext는 다음과 같은 것들로 정의한다.
 
 
 ```
