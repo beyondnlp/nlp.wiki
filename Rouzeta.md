@@ -223,3 +223,15 @@ define SplitHangul  ㄱ -> %_ㄱ%_ .o.
                     ㅁ -> %_ㅁ%_ .o.
                     ㅂ -> %_ㅂ%_ .o.
 ```
+
+
+## 어미표현
+```
+%_ㅇ게/ec   ecNext ;
+%_ㅇ깨/ec   ecNext ;
+%_ㅇ께/ec   ecNext ;
+가/ec   ecNext ;
+가가/ec ecNext ;
+```
+
+  * %가 붙은 것은 음절이 완성되지 않은 종성에 붙인다.
