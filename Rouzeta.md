@@ -210,7 +210,7 @@ LEXICON naLexicon ! 동작성보통명사
 가격인하/na naNext ;
 ...
 ```
-** 가격당하다 => 가격 + 당하다 => naLexicon -> naNext -> xvLexicon
+  * 가격당하다 => 가격 + 당하다 => naLexicon -> naNext -> xvLexicon
 
 
 ## korean.lexc : 형태소(vertex)들 간의 관계(edge)를 기술
