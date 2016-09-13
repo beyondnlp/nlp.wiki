@@ -1,14 +1,17 @@
-* Rouzeta Home : https://shleekr.github.io/
+* Rouzeta Home 
+  * https://shleekr.github.io/
 
 # Background knowledge
 
-* foma download url : http://foma.googlecode.com/
+* foma download url 
+  * http://foma.googlecode.com/
 
 * foma notation
 
   * http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
 
-* explain Rouzeta : https://github.com/dsindex/rouzeta
+* explain Rouzeta 
+  * https://github.com/dsindex/rouzeta
 
 ##  Kyoto Fst Decoder 
 kyfd : http://www.phontron.com/kyfd/
