@@ -49,6 +49,13 @@ A -> B || C _ D       Conditional rewrite of A as B (between C and D)
 A -> B , C -> D ,...  Multiple simultaneous rewrites (w/ or w/o contexts)
 A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 ```
+## https://code.google.com/archive/p/foma/wikis/RegularExpressionReference.wiki
+## etc
+```
+ optional replacement (->)
+ longest-leftmost @->
+ shortest-leftmost @>
+```
 
 ## Special symbols:
 ```
