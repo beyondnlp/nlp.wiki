@@ -235,3 +235,12 @@ define SplitHangul  ㄱ -> %_ㄱ%_ .o.
 ```
 
   * %가 붙은 것은 음절이 완성되지 않은 종성에 붙인다.
+
+
+## 확인 필요
+   * '<' 의 의미
+```
+LEXICON neLexicon ! 영어
+< Alphabet+ %/ne > neNext ;
+
+```
