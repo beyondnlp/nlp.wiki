@@ -6,7 +6,7 @@
 
 * foma notation
 
-** http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
+* * http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
 
 * explain Rouzeta : https://github.com/dsindex/rouzeta
 
