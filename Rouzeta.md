@@ -247,6 +247,7 @@ LEXICON neLexicon ! 영어
 
 ## 확인 필요2
     * %_%_의미
+    * 종성이 없을 경음을 표시하기 위한 것으로 보임(ex>바보 : '보'에 종성이 없음)
 ```
 # morphrules.foma
 define FILLC   %_%_   ; ! No-coda
