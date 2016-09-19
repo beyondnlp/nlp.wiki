@@ -276,3 +276,13 @@ define FilterPS0 ~$[ FILLC NounStringSet ㅇ ㅣ FILLC %/ps ] ;
 define FilterPS1 ~$[ [Coda - FILLC] NounStringSet ㄱ ㅏ FILLC %/ps ] ;
 
 ```
+
+
+## test1
+```
+foma[0]: define A a -> b || c _ d ;
+defined A: 634 bytes. 4 states, 16 arcs, Cyclic.
+foma[0]: regex A ;
+634 bytes. 4 states, 16 arcs, Cyclic.
+foma[1]: view
+```
