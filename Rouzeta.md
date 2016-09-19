@@ -286,4 +286,18 @@ foma[0]: regex A ;
 634 bytes. 4 states, 16 arcs, Cyclic.
 foma[1]: view
 ```
-![test](https://github.com/beyondnlp/nlp/blob/master/test1)
+![test1](https://github.com/beyondnlp/nlp/blob/master/test1)
+
+## test2
+```
+foma[0]: define A [하나:one] ;
+defined A: 235 bytes. 2 states, 1 arc, 1 path.
+foma[0]: define B [one:いち] ;
+defined B: 235 bytes. 2 states, 1 arc, 1 path.
+foma[0]: define C [いち:一] ;
+defined C: 235 bytes. 2 states, 1 arc, 1 path.
+foma[1]: regex A .o. B .o. C ;
+294 bytes. 2 states, 1 arc, 1 path.
+foma[1]: view
+```
+![test2](https://github.com/beyondnlp/nlp/blob/master/test2)
