@@ -286,3 +286,4 @@ foma[0]: regex A ;
 634 bytes. 4 states, 16 arcs, Cyclic.
 foma[1]: view
 ```
+![test](https://github.com/beyondnlp/nlp/blob/master/test1)
