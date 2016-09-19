@@ -16,7 +16,7 @@
 ##  Kyoto Fst Decoder 
 kyfd : http://www.phontron.com/kyfd/
 
-## Standard:
+## Standard:정규표현식을 생각하면 이해하기 쉽다.
 ```
 A B    Concatenation
 A | B  Union
