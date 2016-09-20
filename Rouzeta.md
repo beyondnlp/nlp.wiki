@@ -301,6 +301,7 @@ foma[1]: regex A .o. B .o. C ;
 foma[1]: view
 ```
 ![test3](https://github.com/beyondnlp/nlp/blob/master/test3)
+
 ![test2](https://github.com/beyondnlp/nlp/blob/master/test2)
 
 ## notation
