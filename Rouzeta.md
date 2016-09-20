@@ -33,7 +33,7 @@ A.r    Reverse of A
 #Transducer-related:
 ```
 A:B      Cross-product of A and B
-A .o. B  Composition of A and B
+A .o. B  Composition of A and B           # <--- 가장 많이 사용하는 기능
 A.i      Invert A
 A.u      Extract upper side (domain) of A
 A.l      Extract lower side (range) of A
