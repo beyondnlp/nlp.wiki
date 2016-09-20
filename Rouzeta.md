@@ -301,3 +301,10 @@ foma[1]: regex A .o. B .o. C ;
 foma[1]: view
 ```
 ![test2](https://github.com/beyondnlp/nlp/blob/master/test2)
+
+
+## notation
+define A a -> b || c _ d ;
+define 심볼명 현재상태 -> 다음상태 || 이전조건_다음조건
+  * m+1	다/EC	다/EF	SF	207832	4444
+define test  다/EC -> 다/EF || _/SF
