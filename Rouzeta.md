@@ -300,8 +300,8 @@ foma[1]: regex A .o. B .o. C ;
 294 bytes. 2 states, 1 arc, 1 path.
 foma[1]: view
 ```
+![test3](https://github.com/beyondnlp/nlp/blob/master/test3)
 ![test2](https://github.com/beyondnlp/nlp/blob/master/test2)
-
 
 ## notation
   * define A a -> b || c _ d ;
@@ -315,5 +315,4 @@ foma[0]: regex test;
 
 ```
 
-![test3](https://github.com/beyondnlp/nlp/blob/master/test3)
 ![test4](https://github.com/beyondnlp/nlp/blob/master/test4)
