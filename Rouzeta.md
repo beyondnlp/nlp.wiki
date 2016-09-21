@@ -14,6 +14,7 @@
   * http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:interfacereference
 * FAQ: When to use lexc vs. xfst?
   * FAQ: When to use lexc vs. xfst?
+  * lexc는 union에 최적화돼 있어서 많은 수를 union할때 사용
 
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
