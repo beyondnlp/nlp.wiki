@@ -12,6 +12,8 @@
   * http://udel.edu/~heinz/classes/2015/608/materials/foma/foma.pdf
   * https://www.cs.jhu.edu/~jason/465/PDFSlides/lect17-fsmbuild.pdf 
   * http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:interfacereference
+* FAQ: When to use lexc vs. xfst?
+  * FAQ: When to use lexc vs. xfst?
 
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
