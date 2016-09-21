@@ -285,10 +285,10 @@ define FilterPS1 ~$[ [Coda - FILLC] NounStringSet ㄱ ㅏ FILLC %/ps ] ;
 
 ## test1
 ```
-foma[0]: define A a -> b || c _ d ;
-defined A: 634 bytes. 4 states, 16 arcs, Cyclic.
+foma[0]: define A %_ㄷ -> %_ㄹ || _ %/irrd %/vb ㅇ ;
+defined A: 898 bytes. 7 states, 30 arcs, Cyclic.
 foma[0]: regex A ;
-634 bytes. 4 states, 16 arcs, Cyclic.
+898 bytes. 7 states, 30 arcs, Cyclic.
 foma[1]: view
 ```
 ![test1](https://github.com/beyondnlp/nlp/blob/master/test1)
