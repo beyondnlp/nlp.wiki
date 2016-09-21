@@ -9,6 +9,7 @@
 * foma notation
 
   * http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
+  * https://www.cs.jhu.edu/~jason/465/PDFSlides/lect17-fsmbuild.pdf 
 
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
