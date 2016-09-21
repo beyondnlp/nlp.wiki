@@ -12,6 +12,9 @@
   * http://udel.edu/~heinz/classes/2015/608/materials/foma/foma.pdf
   * https://www.cs.jhu.edu/~jason/465/PDFSlides/lect17-fsmbuild.pdf 
 
+* foma command 
+  * http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:interfacereference
+
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
 
