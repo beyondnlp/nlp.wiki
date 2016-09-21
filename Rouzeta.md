@@ -327,6 +327,8 @@ foma[0]: regex test;
 ![test4](https://github.com/beyondnlp/nlp/blob/master/test4)
 
 ## test3
+foma> read lexc test3.lexc;
+foma> view;
 ```
 Multichar_Symbols   /ac /ad /ai /am         ! 부사
                     /di /dm /dn /du         ! 관형사
