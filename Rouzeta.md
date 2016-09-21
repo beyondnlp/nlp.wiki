@@ -13,8 +13,7 @@
   * https://www.cs.jhu.edu/~jason/465/PDFSlides/lect17-fsmbuild.pdf 
   * http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:interfacereference
 * FAQ: When to use lexc vs. xfst?
-  * FAQ: When to use lexc vs. xfst?
-  * lexc는 union에 최적화돼 있어서 많은 수를 union할때 사용시 빠르다.
+  * lexc는 union 연산자에 대해 최적화 돼 있어서 많은 수를 union할 때 사용시 빠르다.
 
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
