@@ -325,3 +325,55 @@ foma[0]: regex test;
 ```
 
 ![test4](https://github.com/beyondnlp/nlp/blob/master/test4)
+
+## test3
+```
+Multichar_Symbols   /ac /ad /ai /am         ! 부사
+                    /di /dm /dn /du         ! 관형사
+                    /ec /ed /ef /en /ep /ex ! 어미
+                    /it                     ! 감탄사
+                    /na /nc /nd /ni /nm /nn /np /nr /ns /nu /nb ! 체언
+                    /pa /pc /pd /po /pp /ps /pt /pv /px /pq /pm ! 조사
+                    /vb /vi /vj /vx /vn     ! 용언
+                    /xa /xj /xn /xv         ! 접사
+                    /sc /se /sf /sl /sr /sd /su /sy /so ! 심벌
+                    /nh /ne /un ! 한자 (cHinese, English)
+                    /irrL /irrb /irrd /irrh /irrl /irrs /irru ! 불규칙 코드표
+                    %_ㄴ %_ㄹ %_ㅁ %_ㅂ %_ㅅ %_ㅇ ! 종성으로 시작 (어미, 조사)
+
+Definitions
+        Digit       = %0|1|2|3|4|5|6|7|8|9 ;
+        Alphabet    = a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|
+                      A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ;
+        Hanja       = 廓 ;
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+LEXICON Root
+       ncLexicon ; ! 보통명사
+
+LEXICON ncLexicon ! 보통명사
+가건물/nc   ncNext ;
+네이버/nc   ncNext ;
+
+LEXICON ncNext
+     pxpxLexicon ;
+     finLexicon ;
+
+LEXICON pxpxLexicon ! 보조사-보조사
+까지/px만/px    pxpxNext ;
+만/px도/px  pxpxNext ;
+밖에/px도/px    pxpxNext ;
+까지/px도/px    pxpxNext ;
+조차/px도/px    pxpxNext ;
+까지/px나/px    pxpxNext ;
+뿐/px만/px  pxpxNext ;
+마저/px도/px    pxpxNext ;
+밖에/px%_ㄴ/px  pxpxNext ;
+만/px으로/pa도/px   pxpxNext ;
+
+LEXICON finLexicon
+     # ;
+
+```
+![test7](https://github.com/beyondnlp/nlp/blob/master/test7)
