@@ -203,6 +203,25 @@ LEXICON acNext
      finLexicon ;
      srLexicon ;
      ...
+LEXICON srLexicon ! 닫는따옴표
+%"/sr   srNext ;
+%'/sr   srNext ;
+%)/sr   srNext ;
+%>/sr   srNext ;
+%]/sr   srNext ;
+%}/sr   srNext ;
+’/sr   srNext ;
+”/sr   srNext ;
+≫/sr   srNext ;
+〉/sr   srNext ;
+》/sr   srNext ;
+」/sr   srNext ;
+』/sr   srNext ;
+】/sr   srNext ;
+〕/sr   srNext ;
+＂/sr   srNext ;
+＞/sr   srNext ;
+
 
 LEXICON xvLexicon ! 동사파생접미사
 거리/xv xvNext ;
