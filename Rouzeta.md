@@ -294,6 +294,12 @@ apply up> 가나
 ???
 apply up> 다라
 다라
+...
+foma[1]: down
+apply down> 가나
+다라
+apply down> 가 나
+가 나
 
 ```
 ![test8](https://github.com/beyondnlp/nlp/blob/master/test8)
