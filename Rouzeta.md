@@ -382,4 +382,5 @@ LEXICON finLexicon
 
 ## apply ordered rule
  * \*에 대한 처리 ( simbold을 정의하여 사용 
+   * 다/EC 다/EF || _ \*/SF
  * foma 자소분해 방법을 이해
