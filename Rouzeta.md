@@ -1,6 +1,26 @@
 * Rouzeta Home 
   * https://shleekr.github.io/
+  * ksc5601내 한글만 처리 가능( splithangul.foma(2352자) = ksc5601 + 렛,앴 )
+   ```
+apply up> 고마웠다
+고맙/irrb/vj었/ep다/ef
+고맙/irrb/vj었/ep다/ex
+apply up> 똠방각하
+???
+apply up> 펲시
+???
+apply up> 기욤까네
+기욤/nr까네/nc
+기욤/nr까/nc네/nc
+기욤/nr까/nc네/np
+기욤/nr까/nc네/xn
+기욤/nr까/nc네/dn
+기욤/nr까/nc이/pp네/ef
+기욤/nr까/nc이/pp네/ex
+apply up> 뷀
+???
 
+   ```
 # Background knowledge
 
 * foma download url 
