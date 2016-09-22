@@ -406,3 +406,9 @@ LEXICON finLexicon
  * \*에 대한 처리 ( simbold을 정의하여 사용 
    * 다/EC 다/EF || _ \*/SF
  * foma 자소분해 방법을 이해
+
+
+## lexc & xfst
+  * lexc에 기술된 엔트리들은 기본적으로 음절이 node로 생성이 된다.
+  * 여러 음절을 하나의 노드로 표현하기 위해서는 Multichar_Symbols에 따로 정의가 필요
+  * 이에 반해 xfst에 기술할때는 공백단위로 노드가 생성
