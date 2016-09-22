@@ -282,6 +282,22 @@ define FilterPS1 ~$[ [Coda - FILLC] NounStringSet ㄱ ㅏ FILLC %/ps ] ;
 
 ```
 
+## apply up && apply down
+
+```
+foma[0]: define test 가 나 -> 다 라;
+defined test: 578 bytes. 3 states, 12 arcs, Cyclic.
+foma[0]: regex test;
+578 bytes. 3 states, 12 arcs, Cyclic.
+foma[1]: up
+apply up> 가나
+???
+apply up> 다라
+다라
+
+```
+![test8](https://github.com/beyondnlp/nlp/blob/master/test8)
+
 
 ## test1
 ```
