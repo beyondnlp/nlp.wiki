@@ -1,6 +1,6 @@
 * Rouzeta Home 
   * https://shleekr.github.io/
-  * ksc5601내 한글만 처리 가능( splithangul.foma(2352자) = ksc5601 + 렛,앴 )
+  * [KSC5601](http://goos.wiki/index.php?title=KSC5601_%ED%95%9C%EA%B8%80_2350%EC%9E%90) 한글만 처리 가능( splithangul.foma(2352자) = ksc5601 + 렛,앴 )
    ```
 apply up> 고마웠다
 고맙/irrb/vj었/ep다/ef
