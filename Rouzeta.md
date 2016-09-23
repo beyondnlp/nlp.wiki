@@ -28,18 +28,18 @@ apply up> 뷀
 
 * foma notation
   ````
-[ ]     (grouping)
-?       (any symbol)
-?*      (any sequence)
-a       (a single symbol)
-\a      (any symbol except a)
-\C      (any symbol except a consonant, C presumably defined with "define")
-.#.     (word edge in rule contexts)
-[a|b]   (a or b)
-[C|.#.] (a consonant or word edge)
-a*      (any number of a symbols)
-(a)     (optionally a)
-.o.     (compose)
+[ ]     grouping
+?       any symbol
+?*      any sequence
+a       a single symbol
+\a      any symbol except a
+\C      any symbol except a consonant, C presumably defined with "define"
+.#.     word edge in rule contexts
+[a|b]   a or b
+[C|.#.] a consonant or word edge
+a*      any number of a symbols
+(a)     optionally a
+.o.     compose
   ````
   * http://foma.sourceforge.net/lrec2010/lrec2010handout.pdf
   * http://udel.edu/~heinz/classes/2015/608/materials/foma/foma.pdf
