@@ -504,3 +504,27 @@ regex n4;
 ```
 
 ![sample2](https://github.com/beyondnlp/nlp/blob/master/sample2)
+# sample3
+## ~$[n3] 추가
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 [ ㄷ  ];
+
+define n4 n1 .o. n2 .o. ~$[n3];
+regex n4;
+
+```
+![sample3](https://github.com/beyondnlp/nlp/blob/master/sample3)
+# sample4
+## ~$[n3] 추가
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 [ ㅏ ];
+
+define n4 n1 .o. n2 .o. ~$[n3];
+regex n4;
+
+```
+![sample4](https://github.com/beyondnlp/nlp/blob/master/sample4)
