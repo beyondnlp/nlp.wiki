@@ -557,6 +557,17 @@ regex test;
 
 ```
 ![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
+## 위 오토마타를 파일로 내리면(: write att > output.txt )
+```
+0   0   @_IDENTITY_SYMBOL_@ @_IDENTITY_SYMBOL_@
+0   0   ㅇㅡㅁ  ㅇㅡㅁ
+0   0   daum    daum
+0   0   음  ㅇㅡㅁ
+0   1   다  daum
+1   0   음  @0@
+0
+
+```
 
 ## complement 연산 순서 변경
 ```
