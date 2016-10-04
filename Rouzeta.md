@@ -533,7 +533,7 @@ regex n4;
 
 # complement 
 ## complement연산은 output string에만 적용된다.
-## 아래와 같은 예가 있다고 하면 'ㄷ, ㅏ , ㅇ , _ , ㅁ을 complement로 없앨 수는 있지만 '다, 음'은 없앨 수 없다'
+## 연산순서에 따라 결과가 달라진다.
 ```
 define n1 다 음 -> daum;
 define n2 다 -> ㄷ ㅏ;
