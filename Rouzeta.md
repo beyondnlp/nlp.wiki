@@ -474,3 +474,6 @@ LEXICON finLexicon
 ![test7](https://github.com/beyondnlp/nlp/blob/master/test7)
   * 이에 반해 xfst에 기술할때는 공백단위로 edge가 생성
 ![test8](https://github.com/beyondnlp/nlp/blob/master/test8)
+
+
+* @는 오토마타에 표현되지 않는 심볼들의 여집합이다. 
