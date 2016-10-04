@@ -529,3 +529,10 @@ regex n4;
 
 ```
 ![sample4](https://github.com/beyondnlp/nlp/blob/master/sample4)
+
+
+# complement 
+## complement연산은 output string에만 적용된다.
+## 아래와 같은 예가 있다고 하면 'ㄷ, ㅏ , ㅇ , _ , ㅁ을 complement로 없앨 수는 있지만 '다, 음'은 없앨 수 없다'
+![comp1](https://github.com/beyondnlp/nlp/blob/master/comp1)
+![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
