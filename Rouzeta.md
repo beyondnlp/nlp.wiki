@@ -534,6 +534,26 @@ regex n4;
 # complement 
 ## complement연산은 output string에만 적용된다.
 ## 아래와 같은 예가 있다고 하면 'ㄷ, ㅏ , ㅇ , _ , ㅁ을 complement로 없앨 수는 있지만 '다, 음'은 없앨 수 없다'
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 음 -> ㅇㅡㅁ;
+
+
+define test n1 .o. n2 .o. n3;
+regex test;
+
+```
 ![comp1](https://github.com/beyondnlp/nlp/blob/master/comp1)
 ## complement 연산 후 오토마타
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 음 -> ㅇㅡㅁ;
+define n4 [ ㄷ | ㅏ | ㅇ | %_ | ㅁ ];
+
+define test n1 .o. n2 .o. n3 .o. ~$[n4];
+regex test;
+
+```
 ![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
