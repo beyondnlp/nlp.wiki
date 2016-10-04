@@ -477,3 +477,30 @@ LEXICON finLexicon
 
 
 * @는 오토마타에 표현되지 않는 심볼들의 여집합이다. 
+
+
+# sample1
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 [ ㄷ | ㅏ ];
+
+define n4 n1 .o. n2 ;
+regex n4;
+
+```
+![sample1](https://github.com/beyondnlp/nlp/blob/master/sample1)
+
+# sample2
+## ~$[n3] 추가
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 [ ㄷ | ㅏ ];
+
+define n4 n1 .o. n2 .o. ~$[n3];
+regex n4;
+
+```
+
+![sample2](https://github.com/beyondnlp/nlp/blob/master/sample2)
