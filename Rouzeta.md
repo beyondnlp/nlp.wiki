@@ -557,3 +557,16 @@ regex test;
 
 ```
 ![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
+
+## complement 연산 순서 변경
+```
+define n1 다 음 -> daum;
+define n2 다 -> ㄷ ㅏ;
+define n3 음 -> ㅇㅡㅁ;
+define n4 [ ㄷ | ㅏ | ㅇ | %_ | ㅁ ];
+
+define test ~$[n4] .o. n1 .o. n2 .o. n3;
+regex test;
+
+```
+![comp3](https://github.com/beyondnlp/nlp/blob/master/comp3)
