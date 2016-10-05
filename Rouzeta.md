@@ -584,6 +584,7 @@ regex test;
 
 # insert operation test
   * 심볼사이에 어떤 조건에서 다른 심볼을 추가할때 아래와 같이 사용
+![insert1](https://github.com/beyondnlp/nlp/blob/master/insert1)
 ## [..] -> B || C _ D Insert a single B between C and D
 ```
 define test [..] -> B || C _ D ;
@@ -591,10 +592,11 @@ regex test
 apply down> CDA
 CBDA
 ```
-![insert1](https://github.com/beyondnlp/nlp/blob/master/insert1)
+
 
 # optional insert operation test
   * A심볼에서 B심볼을 생성
+![op_insert1](https://github.com/beyondnlp/nlp/blob/master/op_insert1)
 ```
 define test A (->) B;
 regex test;
@@ -602,10 +604,11 @@ apply down> A
 A
 B
 ```
-![op_insert1](https://github.com/beyondnlp/nlp/blob/master/op_insert1)
+
 
 # replace operation test
   * A심볼을 B심볼로 변경
+![replace1](https://github.com/beyondnlp/nlp/blob/master/replace1)
 ```
 define test A -> B;
 regex test;
@@ -619,4 +622,3 @@ BBB
 apply down> BAB
 BBB
 ```
-![replace1](https://github.com/beyondnlp/nlp/blob/master/replace1)
