@@ -603,3 +603,20 @@ A
 B
 ```
 ![op_insert1](https://github.com/beyondnlp/nlp/blob/master/op_insert1)
+
+# replace operation test
+  * A심볼을 B심볼로 변경
+```
+define test A -> B;
+regex test;
+foma[1]: down
+apply down> A
+B
+apply down> AAA
+BBB
+apply down> BBB
+BBB
+apply down> BAB
+BBB
+```
+![replace1](https://github.com/beyondnlp/nlp/blob/master/replace1)
