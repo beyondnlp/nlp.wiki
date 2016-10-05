@@ -481,6 +481,7 @@ LEXICON finLexicon
 
 
 # sample1
+![sample1](https://github.com/beyondnlp/nlp/blob/master/sample1)
 ```
 define n1 다 음 -> daum;
 define n2 다 -> ㄷ ㅏ;
@@ -490,9 +491,10 @@ define n4 n1 .o. n2 ;
 regex n4;
 
 ```
-![sample1](https://github.com/beyondnlp/nlp/blob/master/sample1)
+
 
 # sample2
+![sample2](https://github.com/beyondnlp/nlp/blob/master/sample2)
 ## ~$[n3] 추가
 ```
 define n1 다 음 -> daum;
@@ -504,8 +506,9 @@ regex n4;
 
 ```
 
-![sample2](https://github.com/beyondnlp/nlp/blob/master/sample2)
+
 # sample3
+![sample3](https://github.com/beyondnlp/nlp/blob/master/sample3)
 ## ~$[n3] 추가
 ```
 define n1 다 음 -> daum;
@@ -516,8 +519,9 @@ define n4 n1 .o. n2 .o. ~$[n3];
 regex n4;
 
 ```
-![sample3](https://github.com/beyondnlp/nlp/blob/master/sample3)
+
 # sample4
+![sample4](https://github.com/beyondnlp/nlp/blob/master/sample4)
 ## ~$[n3] 추가
 ```
 define n1 다 음 -> daum;
@@ -528,10 +532,11 @@ define n4 n1 .o. n2 .o. ~$[n3];
 regex n4;
 
 ```
-![sample4](https://github.com/beyondnlp/nlp/blob/master/sample4)
+
 
 
 # complement 
+![comp1](https://github.com/beyondnlp/nlp/blob/master/comp1)
 ## complement연산은 output string에만 적용된다.
 ## 연산순서에 따라 결과가 달라진다.
 ```
@@ -544,8 +549,9 @@ define test n1 .o. n2 .o. n3;
 regex test;
 
 ```
-![comp1](https://github.com/beyondnlp/nlp/blob/master/comp1)
+
 ## complement 연산 후 오토마타
+![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
 ```
 define n1 다 음 -> daum;
 define n2 다 -> ㄷ ㅏ;
@@ -556,7 +562,7 @@ define test n1 .o. n2 .o. n3 .o. ~$[n4];
 regex test;
 
 ```
-![comp2](https://github.com/beyondnlp/nlp/blob/master/comp2)
+
 ## 위 오토마타를 파일로 내리면(: write att > output.txt )
 ```
 0   0   @_IDENTITY_SYMBOL_@ @_IDENTITY_SYMBOL_@
@@ -570,6 +576,7 @@ regex test;
 ```
 
 ## complement 연산 순서 변경
+![comp3](https://github.com/beyondnlp/nlp/blob/master/comp3)
 ```
 define n1 다 음 -> daum;
 define n2 다 -> ㄷ ㅏ;
@@ -580,11 +587,10 @@ define test ~$[n4] .o. n1 .o. n2 .o. n3;
 regex test;
 
 ```
-![comp3](https://github.com/beyondnlp/nlp/blob/master/comp3)
 
 # insert operation test
-  * 심볼사이에 어떤 조건에서 다른 심볼을 추가할때 아래와 같이 사용
 ![insert1](https://github.com/beyondnlp/nlp/blob/master/insert1)
+  * 심볼사이에 어떤 조건에서 다른 심볼을 추가할때 아래와 같이 사용
 ## [..] -> B || C _ D Insert a single B between C and D
 ```
 define test [..] -> B || C _ D ;
@@ -595,8 +601,8 @@ CBDA
 
 
 # optional insert operation test
-  * A심볼에서 B심볼을 생성
 ![op_insert1](https://github.com/beyondnlp/nlp/blob/master/op_insert1)
+  * A심볼에서 B심볼을 생성
 ```
 define test A (->) B;
 regex test;
@@ -607,8 +613,8 @@ B
 
 
 # replace operation test
-  * A심볼을 B심볼로 변경
 ![replace1](https://github.com/beyondnlp/nlp/blob/master/replace1)
+  * A심볼을 B심볼로 변경
 ```
 define test A -> B;
 regex test;
