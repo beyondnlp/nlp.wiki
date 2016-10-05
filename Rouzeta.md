@@ -581,3 +581,13 @@ regex test;
 
 ```
 ![comp3](https://github.com/beyondnlp/nlp/blob/master/comp3)
+
+# insert operation test
+## [..] -> B || C _ D Insert a single B between C and D
+```
+define test [..] -> B || C _ D ;
+regex test
+apply down> CDA
+CBDA
+```
+![insert1](https://github.com/beyondnlp/nlp/blob/master/insert1)
