@@ -583,6 +583,7 @@ regex test;
 ![comp3](https://github.com/beyondnlp/nlp/blob/master/comp3)
 
 # insert operation test
+  * 심볼사이에 어떤 조건에서 다른 심볼을 추가할때 아래와 같이 사용
 ## [..] -> B || C _ D Insert a single B between C and D
 ```
 define test [..] -> B || C _ D ;
