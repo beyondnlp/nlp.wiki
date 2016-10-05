@@ -592,3 +592,14 @@ apply down> CDA
 CBDA
 ```
 ![insert1](https://github.com/beyondnlp/nlp/blob/master/insert1)
+
+# optional insert operation test
+  * A심볼에서 B심볼을 생성
+```
+define test A (->) B;
+regex test;
+apply down> A
+A
+B
+```
+![op_insert1](https://github.com/beyondnlp/nlp/blob/master/op_insert1)
