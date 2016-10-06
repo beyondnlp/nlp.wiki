@@ -307,7 +307,16 @@ define split       가 -> ㄱ ㅏ %_%_ .o.
                     갇 -> ㄱ ㅏ %_ㄷ ;
 
 regex split;
-
+apply down> 가
+ㄱㅏ__
+apply down> 나
+나
+apply down> 다
+다
+apply down> 각
+ㄱㅏ_ㄱ
+apply down> 간
+ㄱㅏ_ㄴ
 ```
 
 
