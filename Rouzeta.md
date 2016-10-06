@@ -280,8 +280,8 @@ LEXICON naLexicon ! 동작성보통명사
 
 ## morphrules.foma
   * NounStringSet 
-  ** define NounStringSet [ NounSet | %/xn ] ;
-  ** define NounSet     [ %/na | %/nc | %/nd | %/ni | %/nm | %/nn | %/np | %/nr | %/ns | %/nu ] ;
+    * define NounStringSet [ NounSet | %/xn ] ;
+    * define NounSet     [ %/na | %/nc | %/nd | %/ni | %/nm | %/nn | %/np | %/nr | %/ns | %/nu ] ;
   * FilterPT0에 대한 정의
   * '사과'와 같은 무종성 명사와 '은' 조사의 edge를 제거
   * 무종성 + 명사태그 + 은/pt <-를 제거
