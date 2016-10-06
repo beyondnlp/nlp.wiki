@@ -279,9 +279,12 @@ LEXICON naLexicon ! 동작성보통명사
 ## korean.lexc : 형태소(vertex)들 간의 관계(edge)를 기술
 
 ## morphrules.foma
+  * NounStringSet 
+  ** define NounStringSet [ NounSet | %/xn ] ;
+  ** define NounSet     [ %/na | %/nc | %/nd | %/ni | %/nm | %/nn | %/np | %/nr | %/ns | %/nu ] ;
   * FilterPT0에 대한 정의
   * '사과'와 같은 무종성 명사와 '은' 조사의 edge를 제거
-  * 무종성 + 명사 + 은/pt <-를 제거
+  * 무종성 + 명사태그 + 은/pt <-를 제거
 ```
 ! 은/는
 ! Filter0 : 사과는
@@ -289,7 +292,7 @@ define FilterPT0 ~$[ FILLC NounStringSet ㅇ ㅡ %_ㄴ %/pt ] ;
 ```
   * FilterPT1에 대한 정의
   * '사람'과 같은 유종성 명사와 '는' 조사의 edgae를 제거
-  * 유종성 + 명사 + 는/pt <- 를 제거 
+  * 유종성 + 명사태그 + 는/pt <- 를 제거 
 ```
 ! Filter1 : 사람은
 define FilterPT1 ~$[ [Coda - FILLC] NounStringSet ㄴ ㅡ %_ㄴ %/pt ] ;
