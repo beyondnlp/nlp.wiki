@@ -355,8 +355,8 @@ define FILLC   %_%_   ; ! No-coda
 ## 종성 유무에 따라 조사가 달라지는 경우의 처리
  * '사과'는 종성이 없기 때문에 '가'만 허용한다.( 즉 '이'가 붙을 수 없다. )
  * '사람'은 종성이 있기 때문에 '이'만 허용한다.( 즉 '가'가 붙을 수 없다. )
- * FILLC NounStringSet는 종성이 없는 명사를 의미한다( ex> 사과 )
- * [Code - FILLC] NounStringSet는 종성이 있는 명사를 의미한다( ex> 사람 )
+ * FILLC NounStringSet는 종성이 없는 명사에 붙는 명사태그를 의미한다( ex> 사과 )
+ * [Code - FILLC] NounStringSet는 종성이 있는 명세에 붙는 명사태그를 의미한다( ex> 사람 )
     * /ps  <- 주제격 조사 태그
 ```
 ! 이/가
