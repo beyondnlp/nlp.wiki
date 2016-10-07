@@ -37,7 +37,8 @@ struct line{
 
 ## initbuf()
   * 아래 파라미터 중 alloc는 위에서 설명한  sort_size와 같은 값이다.
-  * 
+  * 원하는 크기만큼 메모리를 할당할 수 없으면 반으로 줄여가면서 시도한다. 
+  * 메모리가 작으면 성능에 나쁜영향을 주겠지만 안되는 것보다는 좋으니...
 ```
 static void initbuf (struct buffer *buf, size_t line_bytes, size_t alloc){
     for (;;){
