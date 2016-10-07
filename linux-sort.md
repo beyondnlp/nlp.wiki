@@ -1,0 +1,60 @@
+ man sort를 실행시키면 사용법 중 아래와 같은 옵션이 나온다.
+```  
+    -S, --buffer-size=SIZE
+          use SIZE for main memory buffer
+```
+
+http://ftp.gnu.org/gnu/coreutils/coreutils-7.1.tar.gz 코드를 다운 받아
+sort.c파일에서 specify_sort_size()함수를 분석
+
+
+사용자가 10
+
+```
+struct line{
+  char *text;           /* Text of the line. */
+  size_t length;        /* Length including final newline. */
+  char *keybeg;         /* Start of first key. */
+  char *keylim;         /* Limit of first key. */
+};
+```
+
+  * nmerge
+    * #define NMERGE_DEFAULT 16
+  * MIN_MERGE_BUFFER_SIZE :
+    * #define MIN_MERGE_BUFFER_SIZE (2 + sizeof (struct line))
+  * MIN_SORT_SIZE
+    * #define MIN_SORT_SIZE (nmerge * MIN_MERGE_BUFFER_SIZE)
+
+# 사용자가 넣은 문자열을 숫자로 변환한다.
+  * ex> 10k  =  10 * 1024 = 10240
+  * enum strtol_error e = xstrtoumax (s, &suffix, 10, &n, "EgGkKmMPtTYZ");
+
+# 만약 백분율로 주었을 경우도 처리( 10% = 물리적 사용메모리를 얻어와 * 0.1 의 메모리를 할당 )
+  * double mem = physmem_total () * n / 100;
+
+# 위에서 계산한 메모리와 MIN_SORT_SIZE중 큰 값을 사용해서 할당( 최종 결과는  sort_size 변수에 담긴다 )
+
+# initbuf()
+  * 아래 파라미터 중 alloc는 위에서 설명한  sort_size와 같은 값이다.
+  * 
+```
+static void initbuf (struct buffer *buf, size_t line_bytes, size_t alloc){
+    for (;;){
+    
+        alloc += sizeof (struct line) - alloc % sizeof (struct line);  <- 할당할 메모리 연산 
+        buf->buf = malloc (alloc);                                     <- 메모리 할당( alloc만큼 )
+        if (buf->buf)                                                  <- 메모리할당이 성공하면
+            break;                                                     <- 루프 탈출
+        alloc /= 2;                                                    <- 할당한 메모리를 반으로 줄여본다.
+        if (alloc <= line_bytes + 1)                                   <- line 구조체의 크기보다 할당할 양이 작다면 종료(의미없다)
+            xalloc_die ();
+    }
+
+    buf->line_bytes = line_bytes;
+    buf->alloc = alloc;
+    buf->used = buf->left = buf->nlines = 0;
+    buf->eof = false;
+}
+```
+
