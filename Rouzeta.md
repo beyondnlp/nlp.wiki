@@ -304,7 +304,7 @@ define FilterPT1 ~$[ [Coda - FILLC] NounStringSet ㄴ ㅡ %_ㄴ %/pt ] ;
 ## splithangul.foma : 자소분리
 ![split1](https://github.com/beyondnlp/nlp/blob/master/split1)
 ```
-define split       가 -> ㄱ ㅏ %_%_ .o.
+define split        가 -> ㄱ ㅏ %_%_ .o.
                     각 -> ㄱ ㅏ %_ㄱ .o.
                     간 -> ㄱ ㅏ %_ㄴ .o.
                     갇 -> ㄱ ㅏ %_ㄷ ;
