@@ -10,8 +10,6 @@ http://ftp.gnu.org/gnu/coreutils/coreutils-7.1.tar.gz 코드를 다운 받아
 sort.c파일에서 specify_sort_size()함수를 분석
 
 
-사용자가 10
-
 ```
 struct line{
   char *text;           /* Text of the line. */
