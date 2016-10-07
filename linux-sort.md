@@ -3,6 +3,8 @@
     -S, --buffer-size=SIZE
           use SIZE for main memory buffer
 ```
+* 하지만 정확히 사용자가 입력한 정도로 메모리를 할당하지 않는 것 같다. 충분히 메모리가 큰 서버임에도 불구하고
+* 그래서 직접 소스를 열어 확인해 보기로 한다.
 
 http://ftp.gnu.org/gnu/coreutils/coreutils-7.1.tar.gz 코드를 다운 받아
 sort.c파일에서 specify_sort_size()함수를 분석
