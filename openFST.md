@@ -10,7 +10,6 @@
     * src dest ilabel olabel [weight]
   * final state : state [weight]
   * test.fst
-```
 
 * Transducer File (T.txt):
 
