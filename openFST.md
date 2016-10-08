@@ -41,4 +41,8 @@ src  des   i    o    weight
      $ fstcompile --isymbols=isyms.txt --osymbols=osyms.txt text.fst binary.fst
   ```
 
- 
+ * compile & save fst format
+  
+  ```
+     $ fstcompile --isymbols=isyms.txt --osymbols=osyms.txt --keep_isymbols --keep_osymbols text.fst binary.fst
+  ```
