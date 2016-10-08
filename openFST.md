@@ -7,12 +7,15 @@
 
 # fstcompile
   * compile
+
   ```
      $ fstcompile --isymbols=ascii.syms --osymbols=wotw.syms >punct.fst
   ```
+
   * ascii.syms
+
   ```
-  <epsilon>	0
+<epsilon>	0
 <space>	32
 !	33
 "	34
