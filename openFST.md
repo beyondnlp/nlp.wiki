@@ -47,12 +47,12 @@ z 3
   * fst.Write(‘‘T.fst’’)
 
 # Example: FST Application - Shell-Level
-      * $ fstarcsort --sort type=olabel input.fst input sorted.fst
-      * $ fstarcsort --sort type=ilabel model.fst model sorted.fst
-  * # Creates the composed FST
-      * $ fstcompose input sorted.fst model sorted.fst comp.fst
-  * # Just keeps the output label
-      * $ fstproject --project output comp.fst result.fst
-  * # Do it all in a single command line
-  * $ fstarcsort --sort type=ilabel model.fst |
+      * fstarcsort --sort type=olabel input.fst input sorted.fst
+      * fstarcsort --sort type=ilabel model.fst model sorted.fst
+  * Creates the composed FST
+      * fstcompose input sorted.fst model sorted.fst comp.fst
+  * Just keeps the output label
+      * fstproject --project output comp.fst result.fst
+  * Do it all in a single command line
+    * fstarcsort --sort type=ilabel model.fst |
     * fstcompose input.fst - | fstproject --project output result.fst
