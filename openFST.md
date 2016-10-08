@@ -1,6 +1,7 @@
 # openFST
 * http://www.openfst.org/twiki/bin/view/FST/FstExamples
 * http://www.openfst.org/twiki/pub/FST/FstHltTutorial/tutorial_part2.pdf
+* http://www.openfst.org/twiki/pub/FST/FstHltTutorial/tutorial_part3.pdf
 
 * WFST를 구현하기 위해서는 openfst를 사용할수 있어야 한다.
 * 오픈소스이기도 하고 사용법 역시 간단하다.
