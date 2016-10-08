@@ -56,6 +56,11 @@ static void initbuf (struct buffer *buf, size_t line_bytes, size_t alloc){
 }
 ```
 * -S옵션은 초기에 설정하는 버퍼 크기에만 영향을 준다.
+* https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html#sort-invocation
+```
+This option can improve the performance of sort by causing it to start with a larger or smaller sort buffer than the default. However, this option affects only the initial buffer size. The buffer grows beyond size if sort encounters input lines larger than size.
+```
+
 
 # 나라면 이렇게 하겠다. (했다)
 * 아래 내용은 sort.c파일에 있는 주석중 일부를 해석한 내용이다.
