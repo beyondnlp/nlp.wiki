@@ -1,5 +1,6 @@
 # openFST
 * http://www.openfst.org/twiki/bin/view/FST/FstExamples
+* http://www.openfst.org/twiki/pub/FST/FstHltTutorial/tutorial_part2.pdf
 
 * WFST를 구현하기 위해서는 openfst를 사용할수 있어야 한다.
 * 오픈소스이기도 하고 사용법 역시 간단하다.
@@ -10,39 +11,37 @@
   * final state : state [weight]
   * test.fst
 ```
-#src  des   i    o    weight
-  0    1    a    x    .5
-  0    1    b    y    1.5
-  1    2    c    z    2.5
-  2    3.5
-```
-  
-  * isyms.txt
-```
-<eps> 0
-  a   1
-  b   2
-  c   3
-```   
 
-  * osyms.txt
+* Transducer File (T.txt):
+
 ```
-<eps> 0
-  x   1
-  y   2
-  z   3
+0 1 a x 0.5
+0 1 b y 1.5
+1 2 c z 2.5
+2 3.5
 ```
 
+* Input Symbols File (T.isyms):
 
-# fstcompile
-  * compile
+```
+a 1
+b 2
+c 3
+```
 
-  ```
-     $ fstcompile --isymbols=isyms.txt --osymbols=osyms.txt text.fst binary.fst
-  ```
+* Output Symbols File (T.osyms):
 
- * compile & save fst format
-  
-  ```
-     $ fstcompile --isymbols=isyms.txt --osymbols=osyms.txt --keep_isymbols --keep_osymbols text.fst binary.fst
-  ```
+```
+x 1
+y 2
+z 3
+```
+
+* Compiling
+  * fstcompile -isymbols=T.isyms -osymbols=T.osyms T.txt T.fst
+* Printing
+  * fstprint -isymbols=T.isyms -osymbols=T.osyms T.fst >T.txt
+* Drawing
+  * fstdraw -isymbols=T.isyms -osymbols=T.osyms T.fst >T.do
+* Writing
+  * fst.Write(‘‘T.fst’’)
