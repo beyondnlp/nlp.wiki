@@ -41,8 +41,8 @@ z 3
   * fstcompile -isymbols=T.isyms -osymbols=T.osyms T.txt T.fst
 * Printing
   * fstprint -isymbols=T.isyms -osymbols=T.osyms T.fst >T.txt
-* Drawing
-  * fstdraw -isymbols=T.isyms -osymbols=T.osyms T.fst >T.do
+* Drawing : dot 파일로 만들어서 화면에 출력이 가능하다.
+  * fstdraw -isymbols=T.isyms -osymbols=T.osyms T.fst >T.dot
 * Writing
   * fst.Write(‘‘T.fst’’)
 
