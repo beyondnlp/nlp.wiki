@@ -51,4 +51,4 @@ LEXICON finLexicon
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ```
-![hps1](https://github.com/beyondnlp/nlp/hps/blob/master/hps1)
+![hps1](https://github.com/beyondnlp/nlp/blob/master/hps/hps1)
