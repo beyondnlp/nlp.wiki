@@ -37,7 +37,7 @@ y 2
 z 3
 ```
 
-* Compiling
+* Compiling : T.fst 바이너리 형태로 컴파일
   * fstcompile -isymbols=T.isyms -osymbols=T.osyms T.txt T.fst
 * Printing
   * fstprint -isymbols=T.isyms -osymbols=T.osyms T.fst >T.txt
