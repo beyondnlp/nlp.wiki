@@ -68,7 +68,7 @@ a*      any number of a symbols
   * https://github.com/dsindex/rouzeta
 
 ##  Kyoto Fst Decoder
-* 오토마타를 구성한후 표층형으로 어휘형을 decoding할때 kyfd를 사용하다.
+* 오토마타를 구성한후 입력 문장과 컴포지션한 후 minimum distance를 구하는데 kyfd를 사용하다.
 * kyfd : http://www.phontron.com/kyfd/
 * kyfd를 사용하기 위해서는  OpenFst 와 Xerces-C++가 설치돼 있어야 한다.
 * kyfd에 대한 자세한 설명은 이후에 다시 작성 예정
