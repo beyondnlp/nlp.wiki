@@ -16,7 +16,8 @@
 * Rouzeta Home 
   * https://shleekr.github.io/
   * [KSC5601](http://goos.wiki/index.php?title=KSC5601_%ED%95%9C%EA%B8%80_2350%EC%9E%90) 한글만 처리 가능( splithangul.foma(2352자) = ksc5601 + 렛,앴 )
-  * Rouzeta 사전에 등재된 엔트리는 모두 ksc5601(2350)내에 있는 음절로 구성돼 있다 
+  * Rouzeta 사전에 등재된 엔트리는 모두 ksc5601(2350)내에 있는 음절로 구성돼 있다.
+  * 아래 결과는 불규칙에 대한 것과, ksc5601을 넘어가는 글자에 대한 처리입니다.
    ```
 apply up> 고마웠다
 고맙/irrb/vj었/ep다/ef
@@ -91,7 +92,7 @@ A.r    Reverse of A
 ```
 A:B      Cross-product of A and B
 A .o. B  Composition of A and B           # <--- 가장 많이 사용하는 기능
-A.i      Invert A
+A.i      Invert A                         # <--- 적용방향을 반대로
 A.u      Extract upper side (domain) of A
 A.l      Extract lower side (range) of A
 A .P. B  Priority union of A and B
@@ -121,18 +122,6 @@ A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 .#.       Word boundary in rewrite rules
 [ and ]   Grouping symbols for forcing precedence
 “ “       Reserved symbols need to be escaped by quotes
-```
-
-http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:morphtutorial
-```
-+N        for nouns
-+V        for verbs
-+3P       for third person
-+Sg       for singular forms
-+Pl       for plural forms
-+Past     for past tense
-+PastPart for past participle
-+PresPart for present participle
 ```
 
 ## example
@@ -178,59 +167,7 @@ LEXICON Vinf
 +V+PresPart:^ing #;
 ```
 
-
-## 품사정의
-```
-! 부사   : /ac /ad /ai /am
-! 관형사 : /di /dm /dn /du
-! 어미   : /ec /ed /ef /en /ep /ex
-! 감탄사 : /it
-! 체언   : /na /nc /nd /ni /nm /nn /np /nr /ns /nu /nb
-! 조사   : /pa /pc /pd /po /pp /ps /pt /pv /px /pq
-! 용언   : /vb /vi /vj /vx
-! 접사   : /xa /xj /xn /xv
-! 심벌   : /sc /se /sl /sr /sd /su /sy /so
-!
-! 추정   : gs+ (Guesser)
-! 한자   : /nh (체언이면서 한자)
-!
-! 불규칙 : /irrL /irrb /irrd /irrh /irrl /irrs /irru
-!
-! /irrL  : '러' 불규칙 : 이르다, 누르다, 푸르다
-! /irrb  : 'ㅂ' 불규칙
-! /irrd  : 'ㄷ' 불규칙
-! /irrh  : 'ㅎ' 불규칙
-! /irrl  : '르' 불규칙 : 가르다, 고르다, 구르다, 기르다
-! /irrs  : 'ㅅ' 불규칙
-! /irru  : '우' 불규칙 : 푸다
-```
-Multichar_Symbols 멀티바이트 심볼 정의
-```
-Multichar_Symbols   /ac /ad /ai /am         ! 부사
-                    /di /dm /dn /du         ! 관형사
-                    /ec /ed /ef /en /ep /ex ! 어미
-                    /it                     ! 감탄사
-                    /na /nc /nd /ni /nm /nn /np /nr /ns /nu /nb ! 체언
-                    /pa /pc /pd /po /pp /ps /pt /pv /px /pq /pm ! 조사
-                    /vb /vi /vj /vx /vn     ! 용언
-                    /xa /xj /xn /xv         ! 접사
-                    /sc /se /sf /sl /sr /sd /su /sy /so ! 심벌
-                    /nh /ne /un ! 한자 (cHinese, English)
-                    /irrL /irrb /irrd /irrh /irrl /irrs /irru ! 불규칙 코드표
-                    %_ㄴ %_ㄹ %_ㅁ %_ㅂ %_ㅅ  ! 종성으로 시작 (어미, 조사)
-
-```
-Definitions 변하지 않는 심볼 정의
-```
-        Digit       = %0|1|2|3|4|5|6|7|8|9 ;
-        Alphabet    = a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|
-                      A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ;
-        Hanja       =
-               い|う|く|た|ち|で|な|の|ぼ|る|ろ|わ|を|ホ|ム|ヰ|ヱ|ヴ|䌓|一|
-               ...
-```
-
-## 최상위 ROOT 선언
+## Rouzeta 최상위 ROOT 선언
 * ROOT는 다음의 vertex를 가진다
 ```
 LEXICON Root
