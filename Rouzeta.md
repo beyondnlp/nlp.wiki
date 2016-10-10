@@ -67,8 +67,10 @@ a*      any number of a symbols
 * explain Rouzeta 
   * https://github.com/dsindex/rouzeta
 
-##  Kyoto Fst Decoder 
-kyfd : http://www.phontron.com/kyfd/
+##  Kyoto Fst Decoder
+* 오토마타를 구성한후 표층형으로 어휘형을 decoding할때 kyfd를 사용하다.
+* kyfd : http://www.phontron.com/kyfd/
+* kyfd에 대한 자세한 설명은 이후에 다시 작성 예정
 
 ## Standard:정규표현식을 생각하면 이해하기 쉽다.
 ```
