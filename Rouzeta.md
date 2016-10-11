@@ -41,6 +41,7 @@ apply up> 뷀
 # Background knowledge
 
 * foma download url 
+  * http://slideplayer.com/slide/11006062/
   * http://foma.googlecode.com/
 
 * foma notation
