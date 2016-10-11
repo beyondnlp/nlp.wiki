@@ -126,3 +126,5 @@ att > hps.att;
 
 ```
 ![hps2](https://github.com/beyondnlp/nlp/blob/master/hps/hps2)
+* openfst
+![hps.png](https://github.com/beyondnlp/nlp/blob/master/hps/hps.png)
