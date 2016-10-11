@@ -390,6 +390,7 @@ foma[0]: regex test;
 
 ## test3
 foma> read lexc test3.lexc;
+
 foma> view;
 ```
 Multichar_Symbols   /ac /ad /ai /am         ! 부사
