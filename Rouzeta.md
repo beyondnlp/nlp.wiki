@@ -62,6 +62,7 @@ a*      any number of a symbols
   * http://udel.edu/~heinz/classes/2015/608/materials/foma/foma.pdf
   * https://www.cs.jhu.edu/~jason/465/PDFSlides/lect17-fsmbuild.pdf 
   * http://foma.sourceforge.net/dokuwiki/doku.php?id=wiki:interfacereference
+  * http://slideplayer.com/slide/10878857/
 * FAQ: When to use lexc vs. xfst?
   * lexc는 union 연산자에 대해 최적화 돼 있어서 많은 수를 union할 때 사용시 빠르다.
 
