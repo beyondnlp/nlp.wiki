@@ -165,3 +165,18 @@ att > hps.att;
 ```
 * 7번 노드는 4번 노드, 8번 노드 두 가지 경로로 이동 가능하다.
 * 두가지 노드 중 하나에 weight를 높이면 해당 경로로 이동할 가능성이 높다.
+
+
+----
+```
+define k1 e k -> 다 ;
+define k2 e k d -> 당 ;
+define k3 d m a -> 음 ;
+define test k1 .o. k2   .o. k3 ;
+regex test;
+
+apply down> ekdma
+다음
+apply down> ekd
+다d
+```
