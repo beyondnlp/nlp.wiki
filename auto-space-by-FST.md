@@ -128,3 +128,8 @@ att > hps.att;
 ![hps2](https://github.com/beyondnlp/nlp/blob/master/hps/hps2)
 * openfst
 ![hps.png](https://github.com/beyondnlp/nlp/blob/master/hps/hps.png)
+
+* 위 오토마타를 보면  '죽음/의/도로', '죽음/의도/로' 두가지 경로가 모두 존재한다.
+* 6번 노드에서 4번 노드(의사) 또는 8번 노드(조사) 두가지 선택이 가능하게 된다.
+* 현재는 weight를 동일하게 두었기 때문에 '죽음/의도/로'로 가 결과로 나오는데
+* 의/js의 weight를 올리면 '죽음/의/도로'로 선택가능하게 된다.
