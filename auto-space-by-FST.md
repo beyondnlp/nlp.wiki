@@ -167,17 +167,4 @@ att > hps.att;
 * 두가지 노드 중 하나에 weight를 높이면 해당 경로로 이동할 가능성이 높다.
 
 
-----
-```
-define k1 e k -> 다 ;
-define k2 e k d -> 당 ;
-define k3 d m a -> 음 ;
-define test k1 .o. k2   .o. k3 ;
-regex test;
 
-apply down> ekdma
-다음
-apply down> ekd
-다d
-```
-* 위 처럼 오토마타를 구성하면 e에 '다'와 '당' 두가지가 만들어지는 문제가 발생한다.( '다' 만 되거나 '당'만 된다 )
