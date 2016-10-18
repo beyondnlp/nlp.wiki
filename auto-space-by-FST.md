@@ -168,6 +168,7 @@ att > hps.att;
 
 
 # update weight
+  * hps.lexc
 ```
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!                     HPS by FST                    !!
@@ -251,6 +252,9 @@ LEXICON final
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ```
+
+  * hps.script
+```
 !!!!!!!!!!!!!!!!!!!!!!!
 ! Read hps Lexicon !
 !!!!!!!!!!!!!!!!!!!!!!!
@@ -281,4 +285,4 @@ att > hps.att
 
 ```
 
-```
+https://github.com/beyondnlp/nlp/blob/master/hps/wfst/attach_weight.c
