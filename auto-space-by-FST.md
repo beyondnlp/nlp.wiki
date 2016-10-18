@@ -167,4 +167,118 @@ att > hps.att;
 * 두가지 노드 중 하나에 weight를 높이면 해당 경로로 이동할 가능성이 높다.
 
 
+# update weight
+```
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!                     HPS by FST                    !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+Multichar_Symbols   /js /nc /vv /ncp /xsp /ma
+
+Definitions
+        NUM       = %0|1|2|3|4|5|6|7|8|9 ;
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+LEXICON Root
+        Hnc ;! 일반명사
+        Hvv ;! 용언류
+        Hncp;! 하다성 명사
+        Hma;! 부사
+
+LEXICON Hnc !일반명사
+        죽음/nc nNext;
+        의도/nc nNext;
+        도로/nc nNext;
+
+LEXICON Hncp !하다성 명사
+        공부/ncp    ncpNext;
+        노력/ncp    ncpNext;
+        사랑/ncp    ncpNext;
+
+LEXICON Hxsp !하다
+        하다/xsp    xspNext;
+        하고/xsp    xspNext;
+        하면/xsp    xspNext;
+        해서/xsp    xspNext;
+
+
+LEXICON Hma !부사
+        잘/ma   maNext;
+        엄청/ma   maNext;
+        아주/ma   maNext;
+        매우/ma   maNext;
+
+LEXICON maNext
+        Hma;
+        Hvv;
+        final;
+LEXICON Hvv ! 용언류
+        행복한/vv   vNext;
+        즐거운/vv   vNext;
+
+LEXICON Hjs !조사
+        의/js   jNext;
+        로/js   jNext;
+
+LEXICON vNext
+        Hnc;
+        final;
+
+LEXICON nNext
+        Hnc;
+        Hjs;
+        final;
+
+LEXICON xspNext
+        Hnc;
+        Hjs;
+        final;
+
+LEXICON ncpNext
+        Hxsp;
+        Hma;
+        final;
+
+LEXICON jNext
+        Hnc;
+        final;
+
+LEXICON final
+        # ;
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!! End of Document !!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+```
+!!!!!!!!!!!!!!!!!!!!!!!
+! Read hps Lexicon !
+!!!!!!!!!!!!!!!!!!!!!!!
+
+read lexc hps.lexc
+define Lexicon ;
+define Filter1 %/nc -> 0;
+define Filter2 %/js -> 0;
+define Filter3 %/vv -> 0;
+define Filter4 %/nn -> 0;
+define Filter5 %/ncp -> 0;
+define Filter6 %/xsp -> 0;
+define Filter7 %/ma -> 0;
+define test Lexicon
+        .o. Filter1
+        .o. Filter2
+        .o. Filter3
+        .o. Filter4
+        .o. Filter5
+        .o. Filter6
+        .o. Filter7
+        ;
+
+
+regex test ;
+invert net
+att > hps.att
+
+```
+
+```
