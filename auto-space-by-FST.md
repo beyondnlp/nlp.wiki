@@ -293,5 +293,5 @@ invert net
 att > hps.att
 
 ```
-
+  * weight를 추가하는 프로그램
 https://github.com/beyondnlp/nlp/blob/master/hps/wfst/attach_weight.c
