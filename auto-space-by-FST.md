@@ -130,13 +130,13 @@ define test Lexicon
 regex test ;
 invert net
 att > hps.att;
+```
 
 ## [test] 위 문법을 적용했을 경우의 그래프
 
-```
 ![hps2](https://github.com/beyondnlp/nlp/blob/master/hps/hps2)
 
-* openfst
+# openfst에 weight를 추가하는 방법
 
 ![hps.png](https://github.com/beyondnlp/nlp/blob/master/hps/hps.png)
 
