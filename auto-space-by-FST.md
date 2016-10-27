@@ -58,6 +58,9 @@ LEXICON finLexicon
 
 
 ----
+
+## [test] 위 example을 기반으로 재작성한 문법이다.
+
 ```
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!                     HPS by FST                    !!
@@ -102,6 +105,7 @@ LEXICON finLexicon
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ~
 ```
+## [test] 태그는 epsilon으로 치환
 ```
 !!!!!!!!!!!!!!!!!!!!!!!
 ! Read hps Lexicon !
@@ -126,6 +130,8 @@ define test Lexicon
 regex test ;
 invert net
 att > hps.att;
+
+## [test] 위 문법을 적용했을 경우의 그래프
 
 ```
 ![hps2](https://github.com/beyondnlp/nlp/blob/master/hps/hps2)
