@@ -17,12 +17,12 @@
   * https://shleekr.github.io/
   * [KSC5601](http://goos.wiki/index.php?title=KSC5601_%ED%95%9C%EA%B8%80_2350%EC%9E%90) 한글만 처리 가능( splithangul.foma(2352자) = ksc5601 + 렛,앴 )
   * Rouzeta 사전에 등재된 엔트리는 모두 ksc5601(2350)내에 있는 음절로 구성돼 있다.
-  * 아래 결과는 불규칙에 대한 것과, ksc5601을 넘어가는 글자에 대한 처리입니다.
+  * 아래 결과는 불규칙에 대한 것과, ksc5601을 넘어가는 글자에 대한 처리결과입니다.
    ```
 apply up> 고마웠다
 고맙/irrb/vj었/ep다/ef
 고맙/irrb/vj었/ep다/ex
-apply up> 똠방각하
+apply up> 똠방각하                #ksc5601을 넘어가는 것은 ???로 나타난다.
 ???
 apply up> 펲시
 ???
