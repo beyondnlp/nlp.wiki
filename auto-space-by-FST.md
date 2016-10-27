@@ -53,6 +53,7 @@ LEXICON finLexicon
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ```
+## 위 문법은 아래와 같이 그래프가 생성된다. 
 ![hps1](https://github.com/beyondnlp/nlp/blob/master/hps/hps1)
 
 
