@@ -127,48 +127,6 @@ A -> B ... C          Markup: insert B before and C after A (w/ or w/o contexts)
 ```
 
 ## example
-## english.lexc
-```
-!!! english.lexc !!!
-Multichar_Symbols +N +V +PastPart +Past +PresPart +3P +Sg +Pl
- 
-LEXICON Root
- 
-Noun ;
-Verb ;
- 
-LEXICON Noun
- 
-cat   Ninf;
-city  Ninf;
-fox   Ninf;
-panic Ninf;
-try   Ninf;
-watch Ninf;
- 
-LEXICON Verb
- 
-beg   Vinf;
-fox   Vinf;
-make  Vinf;
-panic Vinf;
-try   Vinf;
-watch Vinf;
- 
-LEXICON Ninf
- 
-+N+Sg:0   #;
-+N+Pl:^s  #;
- 
-LEXICON Vinf
- 
-+V:0             #;
-+V+3P+Sg:^s      #;
-+V+Past:^ed      #;
-+V+PastPart:^ed  #;
-+V+PresPart:^ing #;
-```
-
 ## Rouzeta 최상위 ROOT 선언
 * ROOT는 다음의 vertex를 가진다
 ```
