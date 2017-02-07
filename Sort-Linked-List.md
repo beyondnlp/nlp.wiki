@@ -204,3 +204,22 @@ int main (int argc,char **argv)
 }
 
 ```
+
+* 참고
+typedef struct word_count_t{
+    struct word_count_t *next;
+    int count;
+    char *word;
+} word_count_t;
+.......
+int dfpm_compare_word_count (void *a, void *b){
+
+    word_count_t *x;
+    word_count_t *y;
+    x = ((word_count_t*)a);
+    y = ((word_count_t*)b);
+    return ((y->count - x->count) < 0 );            /* True if a<b */
+
+}
+......
+linked_list_sort( (void**)(&p_record->word_count), dfpm_compare_word_count );
