@@ -1,4 +1,31 @@
-URL : http://www.drdobbs.com/database/efficiently-sorting-linked-lists/184410973
+# URL
+* http://www.drdobbs.com/database/efficiently-sorting-linked-lists/184410973
+
+# compile
+gcc -g -o Sort Sort.c
+
+# input
+```
+화성 동탄	57
+철거 업체	26
+오전 시간	13
+뽀로로파크	466
+동탄신도시	217
+메타 폴리스	4082
+화성 뽀로로파크	13
+화성 메타폴리스	69
+화성 동탄신도시	10
+동탄신도시 상가	12
+동탄 메타폴리스	15245
+동탄메타폴리스상가	27
+화성 동탄 메타폴리스	54
+메타폴리스 뽀로로파크	28
+동탄신도시 메타폴리스	10
+동탄 메타폴리스 뽀로로	13
+```
+
+# test
+./sort input.txt outpuot.txt 1
 
 ```
 #include <string.h>
