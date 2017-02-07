@@ -33,7 +33,7 @@ gcc -g -o Sort Sort.c
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-
+#define maxLength 1000    /* n is the maximum length of an input line */
 typedef struct GenericNode GenericNode;
 struct GenericNode { GenericNode *next; };
 void Sort(void ** pList, int (*comp) (void *, void *))
@@ -107,10 +107,8 @@ void Sort(void ** pList, int (*comp) (void *, void *))
  * Usage: llsort <infile> <outfile> <optional sort column>
  * Sort column - defaults to 1.
  */
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#define maxLength 1000    /* n is the maximum length of an input line */
+
+
 
 /* If you're sorting on the first column, word will point to first
  * character of 'info'. Otherwise, it will point further into the string. */
