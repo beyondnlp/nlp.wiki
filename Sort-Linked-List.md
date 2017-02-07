@@ -206,6 +206,7 @@ int main (int argc,char **argv)
 ```
 
 * 참고
+```
 typedef struct word_count_t{
     struct word_count_t *next;
     int count;
@@ -223,3 +224,4 @@ int dfpm_compare_word_count (void *a, void *b){
 }
 ......
 linked_list_sort( (void**)(&p_record->word_count), dfpm_compare_word_count );
+```
