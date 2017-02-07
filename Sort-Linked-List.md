@@ -24,10 +24,10 @@ gcc -g -o Sort Sort.c
 동탄 메타폴리스 뽀로로	13
 ```
 
-# test
+# TEST
 ./sort input.txt outpuot.txt 1
 
-# code
+# TEST CODE
 * linked_list_sort.c
 ```
 #include <string.h>
