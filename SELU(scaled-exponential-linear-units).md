@@ -5,6 +5,7 @@ double selu_lamb = 1.0507009873554804934193349852946;
 double selu( const double x )
 
 {
+   
     double v = x;
 
     if( v < 0 )
