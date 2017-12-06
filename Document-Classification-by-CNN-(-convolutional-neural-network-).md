@@ -4,6 +4,8 @@
 
 [CNN을 이용한 문장 분류](http://docs.likejazz.com/cnn-text-classification-tf/)
 
+![CNN](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/CNN_modeling_on_text.png)
+
 [Recent Trends in Deep Learning Based Natural Language Processing](https://arxiv.org/abs/1708.02709)
 
 
