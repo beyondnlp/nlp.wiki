@@ -2,7 +2,7 @@
 # 어텐션(attention)이란
 초기 rnn에서 [https://brunch.co.kr/@chris-song/39](Vanishing Gradient Problem)를 해결하기 위해 나온 lstm에서도
 문자열이 길어지면 앞쪽에 입력한 정보가 유명무실해지는 문제가 발생한다.
-이런 문제를 효과적으로 해결하기 위해 나온 알고리즘이 attention이다.
+이런 문제를 효과적으로 해결하기 위해 나온 알고리즘이 attention이다.( attention말고도 위에서 언급한 문제를 해결하기 위해서 bidirectional lstm으로도 어느 정도 해결이 된다. )
 
 이를 좀 더 이해가 쉽게 설명하면
 나는 맥주가 좋다는 의미의 독일어 문장(Ich mochte ein bier)과 영어 문장(I’d like a beer)을 seq2seq를 통해 번역한다고 할 때
