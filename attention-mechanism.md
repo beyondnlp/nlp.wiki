@@ -28,3 +28,4 @@ score( H(e), H(d))를 단어별로 계산하여 전체를 합친 값으로 나�
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
 
+-- 작성중 ---
