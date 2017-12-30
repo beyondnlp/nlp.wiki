@@ -1,5 +1,5 @@
 
-
+# attention이란
 초기 rnn에서 vanishing gradient를 해결하기 위해 나온 lstm에서도
 문자열이 길어지면 앞쪽에 입력한 정보가 유명무실해지는 문제가 발생한다.
 이런 문제를 효과적으로 해결하기 위해 나온 알고리즘이 attention이다.
@@ -13,6 +13,7 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 "encoder에서 bier를 입력으로 해서 만든 출력 벡터와 decoder에서 beer를 만들 때 사용하는 벡터가 서로 유사할 것이다"라는 가정에서 출발한다
 ( 이 부분을 보다 보니 SMT에서 word alignment와 유사한 개념이 아닌가 하는 생각이 들었다 )
 
+# how to implement attention
 그러면 어떻게 이를 구현할 것인가
 ![attention](https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
 
