@@ -6,7 +6,7 @@
 
 이를 좀 더 이해가 쉽게 설명하면
 나는 맥주가 좋다는 의미의 독일어 문장(Ich mochte ein bier)과 영어 문장(I’d like a beer)을 seq2seq를 통해 번역한다고 할 때
-![encoder2decoder](https://imgur.com/6mbfPZR)
+![encoder2decoder](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/seq2seq.png)
 사람은 직관적으로 beer은 bier에만 영향을 받는 다는 것을 알 수 있고 이를 알고리즘화 한 것이다.
 beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없고 오히려 성능을 저하시키는 요인이 되기 때문에 bier에 집중하겠다는 의미이다.
 그럼 어떤 정보에 기반하여 beer를 예측할 때는 bier에 영향받는 다는 것을 알 수 있을까?
