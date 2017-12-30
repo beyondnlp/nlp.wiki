@@ -15,7 +15,7 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 
 # how to implement attention
 그러면 어떻게 이를 구현할 것인가
-![attention](https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
+![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png)
 
 위 공식처럼
 score( H(e), H(d))를 단어별로 계산하여 전체를 합친 값으로 나눈다. softmax식이다.
