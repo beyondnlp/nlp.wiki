@@ -1,6 +1,6 @@
 
 # 어텐션(attention)이란
-초기 rnn에서 [Vanishing Gradient Problem](https://brunch.co.kr/@chris-song/39)를 해결하기 위해 나온 lstm에서도
+ vanilla rnn에서 [Vanishing Gradient Problem](https://brunch.co.kr/@chris-song/39)를 해결하기 위해 나온 lstm에서도
 문자열이 길어지면 앞쪽에 입력한 정보가 유명무실해지는 문제가 발생한다. 모든 정보를 다 사용할려는데 문제가 있다고도 볼수 있다.
 이런 문제를 효과적으로 해결하기 위해 나온 알고리즘이 attention이다.( attention말고도 위에서 언급한 문제를 해결하기 위해서 bidirectional lstm으로도 어느 정도 해결이 된다. )
 
