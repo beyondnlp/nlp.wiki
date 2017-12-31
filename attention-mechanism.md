@@ -29,6 +29,8 @@ keras code를 보면 아래와 같이 구현돼 있다.
 >   attention_probs = Dense(input_dim, activation='softmax', name='attention_vec')(inputs)
 
 
+input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax를 취하고 이 maxtrix를 attention_probs로 명칭한다.
+
 
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
