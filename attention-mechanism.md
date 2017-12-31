@@ -25,17 +25,18 @@ score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나�
 keras code를 보면 아래와 같이 구현돼 있다.
 
 > * inputs = Input(shape=(input_dim,))
+> * # ATTENTION PART STARTS HERE
 > * attention_probs = Dense(input_dim, activation='softmax', name='attention_vec')(inputs)
 
 input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax를 취하고 이 maxtrix를 attention_probs로 명칭한다.
 
 
 
-> attention_mul = merge([inputs, attention_probs], output_shape=32, name='attention_mul', mode='mul')
-> #ATTENTION PART FINISHES HERE
-> attention_mul = Dense(64)(attention_mul)
-> output = Dense(1, activation='sigmoid')(attention_mul)
-> model = Model(input=[inputs], output=output)
+> * attention_mul = merge([inputs, attention_probs], output_shape=32, name='attention_mul', mode='mul')
+> * #ATTENTION PART FINISHES HERE
+> * attention_mul = Dense(64)(attention_mul)
+> * output = Dense(1, activation='sigmoid')(attention_mul)
+> * model = Model(input=[inputs], output=output)
 
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
