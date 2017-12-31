@@ -23,10 +23,10 @@ score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나�
 여기서 stanford nlp의 자료를 참고하면
 ![calcuate attention weight](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/stanford_attention.png)
 keras code를 보면 아래와 같이 구현돼 있다.
->   inputs = Input(shape=(input_dim,))
 
-    # ATTENTION PART STARTS HERE
-    attention_probs = Dense(input_dim, activation='softmax', name='attention_vec')(inputs)
+>   inputs = Input(shape=(input_dim,))
+>   # ATTENTION PART STARTS HERE
+>   attention_probs = Dense(input_dim, activation='softmax', name='attention_vec')(inputs)
 > 
 
 
