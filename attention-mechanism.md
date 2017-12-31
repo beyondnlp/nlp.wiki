@@ -25,7 +25,7 @@ score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나�
 keras code를 보면 아래와 같이 구현돼 있다.
 
 > * inputs = Input(shape=(input_dim,))
-> * # ATTENTION PART STARTS HERE
+> * #ATTENTION PART STARTS HERE
 > * attention_probs = Dense(input_dim, activation='softmax', name='attention_vec')(inputs)
 
 input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax를 취하고 이 maxtrix를 attention_probs로 명칭한다.
