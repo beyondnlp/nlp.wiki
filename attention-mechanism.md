@@ -1,7 +1,7 @@
 
 # 어텐션(attention)이란
 초기 rnn에서 [Vanishing Gradient Problem](https://brunch.co.kr/@chris-song/39)를 해결하기 위해 나온 lstm에서도
-문자열이 길어지면 앞쪽에 입력한 정보가 유명무실해지는 문제가 발생한다.
+문자열이 길어지면 앞쪽에 입력한 정보가 유명무실해지는 문제가 발생한다. 모든 정보를 다 사용할려는데 문제가 있다고도 볼수 있다.
 이런 문제를 효과적으로 해결하기 위해 나온 알고리즘이 attention이다.( attention말고도 위에서 언급한 문제를 해결하기 위해서 bidirectional lstm으로도 어느 정도 해결이 된다. )
 
 이를 좀 더 이해가 쉽게 설명하면
@@ -28,5 +28,5 @@ score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나�
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
-
+* keras attention https://github.com/philipperemy/keras-attention-mechanism/blob/master/attention_dense.py
 -- 작성중 ---
