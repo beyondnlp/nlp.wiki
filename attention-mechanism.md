@@ -18,8 +18,10 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 ![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png)
 
 위 공식처럼
-score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나눈다. softmax와 동일하다.
-score( H(t), H(s)) 는 
+H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.(Attention Weights)
+Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
+attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 W(c)를 곱하여 tanh를 통과한 값이다.
+
 
 여기서 stanford nlp의 자료를 참고하면
 ![calcuate attention weight](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/stanford_attention.png)
