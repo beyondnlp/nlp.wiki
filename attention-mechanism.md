@@ -19,6 +19,7 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 
 위 공식처럼
 score( H(t), H(s))를 단어 별로 계산하여 전체를 합친 값으로 나눈다. softmax와 동일하다.
+score( H(t), H(s)) 는 
 
 여기서 stanford nlp의 자료를 참고하면
 ![calcuate attention weight](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/stanford_attention.png)
@@ -44,4 +45,5 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
 * keras attention https://github.com/philipperemy/keras-attention-mechanism/blob/master/attention_dense.py
+* backend 개발자의 neural machine translation https://www.slideshare.net/deview/224-backend-neural-machine-translation-67608580
 -- 작성중 ---
