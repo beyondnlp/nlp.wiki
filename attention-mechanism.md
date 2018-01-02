@@ -18,7 +18,7 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 ![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png)
 
 위 공식처럼
-H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.(Attention Weights)
+Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
 
 Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
 
