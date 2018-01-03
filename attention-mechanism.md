@@ -16,6 +16,8 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 # how to implement attention
 그러면 어떻게 이를 구현할 것인가
 ![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png)
+![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention_color.png)
+
 
 위 공식처럼
 Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
