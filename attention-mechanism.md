@@ -22,7 +22,7 @@ Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softma
 
 Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
 
-attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 W(c)를 곱하여 tanh를 통과한 값이다.
+attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 W(c)를 곱하여(?) tanh를 통과한 값이다.
 
 
 여기서 stanford nlp의 자료를 참고하면
