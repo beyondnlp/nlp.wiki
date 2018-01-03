@@ -20,6 +20,7 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 위 공식처럼
 Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
 
+* H(t)는 디코더의 벡터이고 H(s)는 인코더의 벡토이다
 Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
 
 attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 W(c)를 곱하여(?) tanh를 통과한 값이다.
@@ -54,5 +55,5 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
 * keras attention https://github.com/philipperemy/keras-attention-mechanism/blob/master/attention_dense.py
-* backend 개발자의 neural machine translation https://www.slideshare.net/deview/224-backend-neural-machine-translation-67608580
+* backend 개발자의 neural machine translation https://www.slideshare.net/deview/224-backend-neural-machine-translation-67608580
 * Attention Models (D2L12 Insight@DCU Machine Learning Workshop 2017) https://www.slideshare.net/xavigiro/attention-models-d2l12-insightdcu-machine-learning-workshop-2017
