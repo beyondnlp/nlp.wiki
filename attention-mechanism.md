@@ -45,6 +45,9 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 > * output = Dense(1, activation='sigmoid')(attention_mul)
 > * model = Model(input=[inputs], output=output)
 
+
+![어텐션에서 학습이 되는 부분](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention_training.png) 
+
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
