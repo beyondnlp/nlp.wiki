@@ -18,14 +18,11 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 ![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png)
 ![attention](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention_color.png)
 
-
+* H(t)는 디코더의 벡터이고 H(s)는 인코더의 벡터이다
 위 공식처럼
-Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
-
-* H(t)는 디코더의 벡터이고 H(s)는 인코더의 벡토이다
-Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
-
-attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 W(c)를 곱하여(?) tanh를 통과한 값이다.
+1. Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
+2. C(t)=Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
+3. attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고tanh를 통과한 값이다.
 
 
 여기서 stanford nlp의 자료를 참고하면
@@ -48,11 +45,11 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 ![element-wise](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/element-wise.png) 
 
 
-
-
-
 ![어텐션에서 학습이 되는 부분](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention_training.png) 
 
+
+
+마지막으로 "A Brief Overview of Attention Mechanism" 의 미디엄 블로그 글 마지막에 아래와 같은 문장이 있다.
 ` There are many variants in the cutting-edge researches, and they basically differ in the choice of score function and attention function, or of soft attention and hard attention (whether differentiable). But basic concepts are all the same.`
 
 최첨단의 연구 분야에는 많은 변형들이 있습니다. 기본적으로 score함수와 attention 함수의 선택이 다르고 또는 soft attention과 hard attention( 미분이 가능한지 )이 다릅니다. 그런데 기본적인 개념은 모두 동일합니다.
