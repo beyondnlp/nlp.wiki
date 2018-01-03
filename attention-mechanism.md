@@ -38,6 +38,7 @@ keras code를 보면 아래와 같이 구현돼 있다.
 > * attention_mul = Dense(64)(attention_mul)
 > * output = Dense(1, activation='sigmoid')(attention_mul)
 > * model = Model(input=[inputs], output=output)
+
 input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax를 취하고 이 maxtrix를 attention_probs로 명칭한다.
 
 이어서 inputs와 attention_probs를  element wise 곱을 실행
