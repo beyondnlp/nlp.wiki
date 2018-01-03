@@ -20,10 +20,9 @@ beer를 예측할 때 bier이외에 것은 별다른 신경을 쓸 필요가 없
 
 * H(t)는 디코더의 벡터이고 H(s)는 인코더의 벡터이다
 위 공식처럼
-1. Attention Weights는 H(t)와 모든 H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
-2. C(t)=Context(t)는 모든 H(s)와 Attention Weights를 곱해서 구한다.
-3. attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고tanh를 통과한 값이다.
-
+1. Attention Weights는 H(t)와 *모든* H(s)를 내적하여 나온 벡터를 softmax를 취해 확률을 구한다.
+2. C(t)=Context(t)는 *모든* H(s)와 Attention Weights를 곱해서 더한다. ( 스칼라 값이 나올 듯 )
+3. attention(H(t))은 Context(t)와 input(H(t))을 concatenation하고 tanh를 통과한 값이다. ( 미분 가능하기 때문에 학습이 가능할 듯 )
 
 여기서 stanford nlp의 자료를 참고하면
 ![calcuate attention weight](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/stanford_attention.png)
