@@ -50,3 +50,4 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
 * keras attention https://github.com/philipperemy/keras-attention-mechanism/blob/master/attention_dense.py
 * backend 개발자의 neural machine translation https://www.slideshare.net/deview/224-backend-neural-machine-translation-67608580
+* Attention Models (D2L12 Insight@DCU Machine Learning Workshop 2017) https://www.slideshare.net/xavigiro/attention-models-d2l12-insightdcu-machine-learning-workshop-2017
