@@ -53,6 +53,7 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 
 ` There are many variants in the cutting-edge researches, and they basically differ in the choice of score function and attention function, or of soft attention and hard attention (whether differentiable). But basic concepts are all the same.`
 
+최첨단의 연구 분야에는 다양한 방법들이 있습니다. 그것들은 기본적으로 score함수와 attention 함수등이 다르고 또는 soft attention과 hard attention( 미분이 가능한지)이 다릅니다. 그런데 기본적인 개념은 모두 동일합니다.
 
 
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
