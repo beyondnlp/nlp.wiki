@@ -54,6 +54,8 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 최첨단의 연구 분야에는 많은 변형들이 있습니다. 기본적으로 score함수와 attention 함수의 선택이 다르고 또는 soft attention과 hard attention( 미분이 가능한지 )이 다릅니다. 그런데 기본적인 개념은 모두 동일합니다.
 
 
+* score( Hi, ^Hi )는 fully connected network로 학습
+
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
