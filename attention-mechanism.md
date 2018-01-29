@@ -39,8 +39,9 @@ keras code를 보면 아래와 같이 구현돼 있다.
 ```
 
 input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax를 취하고 이 maxtrix를 attention_probs로 명칭한다.
+이어서 inputs와 attention_probs를  merge하여 attention_mul을 생성하고 
+이를 다시 Fully Connected Layer로 64차원 output을 만들고 여기에 sigmoid를 거쳐 1차원 output을 만든다.
 
-이어서 inputs와 attention_probs를  element wise 곱을 실행
 ![element-wise](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/element-wise.png) 
 
 
