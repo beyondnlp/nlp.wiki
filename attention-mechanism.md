@@ -57,6 +57,9 @@ input_dim * input_dim 의 matrix가 생성이 되고 activation func을 softmax�
 
 * score( Hi, ^Hi )는 fully connected network로 학습
 
+
+![attention 계산 방식](https://github.com/beyondnlp/beyondnlp.github.com/blob/master/images/attention.png) 
+
 * stanford nlp attention http://nlp.stanford.edu/pubs/emnlp15_attn.pdf
 * A Brief Overview of Attention Mechanism https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129
 * 어텐션 매커니즘 https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
