@@ -1,4 +1,4 @@
-![SELU](https://github.com/beyondnlp/nlp/blob/master/SELU.PNG)
+![SELU](https://github.com/beyondnlp/nlp/blob/master/SELU.png)
 ```
 def applyselu( tensor ):
     relu = tf.nn.relu( tensor ) # >0: x, <0: 0
