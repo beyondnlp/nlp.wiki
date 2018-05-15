@@ -18,3 +18,13 @@ double selu( const double x )
 
     return v * selu_lamb;
 }
+
+
+* tensorflow
+```
+def applyselu( tensor ):
+    relu = tf.nn.relu( tensor ) # >0: x, <0: 0
+    neg_relu = tf.subtract( tensor, relu )  # >0: 0, <0: x
+    selu_neg = tf.subtract( tf.multiply( alpha, tf.exp( neg_relu ) ), alpha )   # 0 goes to 0
+    return tf.multiply( lamb, tf.add( relu, selu_neg ) )
+```
