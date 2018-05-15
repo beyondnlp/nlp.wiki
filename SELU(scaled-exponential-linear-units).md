@@ -39,6 +39,17 @@ def applyselu( tensor ):
    * tf.multiply( lamb, tf.add( relu, selu_neg ) )
       *  마지막으로 relu에 selu_neg를 더한다.( relu는 0 이상인 값, selu는 0 이하의 값을 가지고 있다. )
 
+* another implementation
+```
+def selu(x):
+    with ops.name_scope('elu') as scope:
+        alpha = 1.6732632423543772848170429916717
+        scale = 1.0507009873554804934193349852946
+        return scale*tf.where(x>=0.0, x, alpha*tf.nn.elu(x))
+```
+ * x 0이상이면 그대로 x
+ * x 0이하이면 alpha*tf.nn.elu(x)
+
 
 * tensorflow selu + dropout
 ```
@@ -58,4 +69,22 @@ def applyseludropout( tensor, keep_prob ):
 
     # Apply affine transformation.
     return tf.add( tf.multiply( a, mask_applied ), b )
+```
+* tensorflow elu
+```
+def elu(x, alpha=1.):
+    """Exponential linear unit.
+
+    # Arguments
+        x: A tensor or variable to compute the activation function for.
+        alpha: A scalar, slope of negative section.
+
+    # Returns
+        A tensor.
+    """
+    res = tf.nn.elu(x)
+    if alpha == 1:
+        return res
+    else:
+        return tf.where(x > 0, res, alpha * res)
 ```
