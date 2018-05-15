@@ -21,6 +21,24 @@ def applyselu( tensor ):
     selu_neg = tf.subtract( tf.multiply( alpha, tf.exp( neg_relu ) ), alpha )   # 0 goes to 0
     return tf.multiply( lamb, tf.add( relu, selu_neg ) )
 ```
+* 간략 설명
+   * relu = tf.nn.relu( tensor )
+      * 입력으로 들어온 tensor을 RELU를 거친다. RELU를 거치게 되면 X가 0이상인 것은 원래 값으로 0이하인 것은 모두 0이 리턴된다.
+      * 즉, X가 0 이상인 값만을 취하고 0이하인 값을 버리게 된다.
+      * 
+   * neg_relu = tf.subtract( tensor, relu )
+      * tensor에서 relu를 뺀다. X 가 0 이상인 것은 tensor와 relu가 동일하기 때문에 모두 없어지고
+      * tensor에서 0 이하인 것만 남게된다( relu는 0 이하는 0이기 때문에 빼도 의미가 없다 )    
+   * selu_neg = tf.subtract( tf.multiply( alpha, tf.exp( neg_relu ) ), alpha ) 
+      * tf.exp( neg_relu )
+         * X가 0 이하인 것만 exp함수를 호출하고 이름을 A
+      * A(나온 값)을 alpha와 곱하여 B
+      * B에서 - alpha를 빼서 selu_neg를 만든다.
+      * SELU는  X가 0 이하일때 RELU와 다르게 0이 아닌 값을 나오게 만든다.
+      * 그래서 neg_relu만 exp로 증폭시키고 alpha를 곱하고 다시 alpha를 빼는 방식을 취한다.
+   * tf.multiply( lamb, tf.add( relu, selu_neg ) )
+      *  마지막으로 relu에 selu_neg를 더한다.( relu는 0 이상인 값, selu는 0 이하의 값을 가지고 있다. )
+
 
 * tensorflow selu + dropout
 ```
