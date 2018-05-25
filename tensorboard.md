@@ -1,22 +1,21 @@
 
-tensorboard 실행은
-tensorboard --logdir=로그디렉토리
+* tensorboard 실행은
+  * tensorboard --logdir=로그디렉토리
 
 
 * 로그를 어디에 저장할지 디렉토리 경로와 함깨 intance를 얻어온다.
- 56     summary_write = tf.summary.FileWriter("logistic_logs/", graph_def=sess.graph_def)
+   * 56     summary_write = tf.summary.FileWriter("logistic_logs/", graph_def=sess.graph_def)
 
 * 그래프로 그릴려고 하는 변수값을 설정한다.
 * summary_op = tf.[summary.merge_all()](https://www.tensorflow.org/api_docs/python/tf/summary/merge_all)()
-
- 62     tf.summary.scalar("cost", cost )
- 63     tf.summary.scalar("eval", eval_op )
- 64     summary_op = tf.summary.merge_all()
+   * 62     tf.summary.scalar("cost", cost )
+   * 63     tf.summary.scalar("eval", eval_op )
+   * 64     summary_op = tf.summary.merge_all()
 
 * 써머리에 출력한 값을 모아서 summy_write에 추가
- 88             summary_str = sess.run(summary_op, feed_dict=val_feed_dict)
- 89             summary_write.add_summary( summary_str, epoch );
- 90             summary_write.flush()
+   * 88             summary_str = sess.run(summary_op, feed_dict=val_feed_dict)
+   * 89             summary_write.add_summary( summary_str, epoch );
+   * 90             summary_write.flush()
 
 ```
  44 with tf.Graph().as_default() as sess:
