@@ -7,7 +7,7 @@ tensorboard --logdir=로그디렉토리
  56     summary_write = tf.summary.FileWriter("logistic_logs/", graph_def=sess.graph_def)
 
 * 그래프로 그릴려고 하는 변수값을 설정한다.
-* summary_op = tf.summary.merge_all()
+* summary_op = tf.[summary.merge_all()](https://www.tensorflow.org/api_docs/python/tf/summary/merge_all)()
 
  62     tf.summary.scalar("cost", cost )
  63     tf.summary.scalar("eval", eval_op )
