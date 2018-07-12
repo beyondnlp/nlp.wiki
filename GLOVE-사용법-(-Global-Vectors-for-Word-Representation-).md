@@ -49,8 +49,8 @@ done
 	-min-count <int>
 		Lower limit such that words which occur fewer than <int> times are discarded.
 
-Example usage:
-./vocab_count -verbose 2 -max-vocab 100000 -min-count 10 < corpus.txt > vocab.txt
+        Example usage:
+        ./vocab_count -verbose 2 -max-vocab 100000 -min-count 10 < corpus.txt > vocab.txt
 ``` 
 
     * example>
@@ -119,20 +119,24 @@ A * B나 B * A나 coocucur을 동일하기 때문에
 	-window-size <int>
 		Number of context words to the left (and to the right, if symmetric = 1); default 15
 	-vocab-file <file>
-		File containing vocabulary (truncated unigram counts, produced by 'vocab_count'); default vocab.txt
+		File containing vocabulary (truncated unigram counts, produced by 'vocab_count'); 
+                default vocab.txt
 	-memory <float>
-		Soft limit for memory consumption, in GB -- based on simple heuristic, so not extremely accurate; default 4.0
+		Soft limit for memory consumption, in GB -- based on simple heuristic, 
+                so not extremely accurate; default 4.0
 	-max-product <int>
 		Limit the size of dense cooccurrence array by specifying the max product <int> of the frequency counts of the two cooccurring words.
-		This value overrides that which is automatically produced by '-memory'. Typically only needs adjustment for use with very large corpora.
+		This value overrides that which is automatically produced by '-memory'. 
+                Typically only needs adjustment for use with very large corpora.
 	-overflow-length <int>
-		Limit to length <int> the sparse overflow array, which buffers cooccurrence data that does not fit in the dense array, before writing to disk.
+		Limit to length <int> the sparse overflow array, 
+                which buffers cooccurrence data that does not fit in the dense array, before writing to disk.
 		This value overrides that which is automatically produced by '-memory'. Typically only needs adjustment for use with very large corpora.
 	-overflow-file <file>
 		Filename, excluding extension, for temporary files; default overflow
 
-Example usage:
-./cooccur -verbose 2 -symmetric 0 -window-size 10 -vocab-file vocab.txt -memory 8.0 -overflow-file tempoverflow < corpus.txt > cooccurrences.bin
+        Example usage:
+        ./cooccur -verbose 2 -symmetric 0 -window-size 10 -vocab-file vocab.txt -memory 8.0 -overflow-file tempoverflow < corpus.txt > cooccurrences.bin
 ```
 
     * example
