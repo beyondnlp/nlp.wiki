@@ -125,13 +125,15 @@ A * B나 B * A나 coocucur을 동일하기 때문에
 		Soft limit for memory consumption, in GB -- based on simple heuristic, 
                 so not extremely accurate; default 4.0
 	-max-product <int>
-		Limit the size of dense cooccurrence array by specifying the max product <int> of the frequency counts of the two cooccurring words.
+		Limit the size of dense cooccurrence array by specifying the max product 
+                <int> of the frequency counts of the two cooccurring words.
 		This value overrides that which is automatically produced by '-memory'. 
                 Typically only needs adjustment for use with very large corpora.
 	-overflow-length <int>
 		Limit to length <int> the sparse overflow array, 
                 which buffers cooccurrence data that does not fit in the dense array, before writing to disk.
-		This value overrides that which is automatically produced by '-memory'. Typically only needs adjustment for use with very large corpora.
+		This value overrides that which is automatically produced by '-memory'. 
+                Typically only needs adjustment for use with very large corpora.
 	-overflow-file <file>
 		Filename, excluding extension, for temporary files; default overflow
 
