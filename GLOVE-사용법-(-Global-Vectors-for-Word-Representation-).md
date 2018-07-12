@@ -1,5 +1,6 @@
 # gloVe : https://github.com/stanfordnlp/GloVe/tree/master/src
 
+* input 파일과 ouput 파일을 지정
 
 # script
 ```
