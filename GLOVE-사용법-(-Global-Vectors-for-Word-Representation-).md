@@ -207,7 +207,6 @@ Example usage:
     ```
 
     * example>
-```
 ./glove -input-file cooccurrences.shuf.bin \
 -vocab-file vocab.txt \
 -save-file vectors \
