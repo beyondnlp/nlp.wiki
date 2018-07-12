@@ -46,13 +46,14 @@ done
 		Upper bound on vocabulary size, i.e. keep the <int> most frequent words. The minimum frequency words are randomly sampled so as to obtain an even distribution over the alphabet.
 	-min-count <int>
 		Lower limit such that words which occur fewer than <int> times are discarded.
-``` 
-    * Example usage:
-    * ./vocab_count -verbose 2 -max-vocab 100000 -min-count 10 < corpus.txt > vocab.txt
 
+Example usage:
+./vocab_count -verbose 2 -max-vocab 100000 -min-count 10 < corpus.txt > vocab.txt
+``` 
 
     * example>
     * 입력 : corpus.txt
+
 ```
 헐 신고때려
 때 존나탈듯 이쁘긴이뽀
@@ -66,8 +67,8 @@ done
 난1 젤조아
 ```
 
-./vocab_count -verbose 2 -max-vocab 10000 -min-count 1 < input.txt > vocab.txt
-출력 : vocab.txt
+    * ./vocab_count -verbose 2 -max-vocab 10000 -min-count 1 < input.txt > vocab.txt
+    * 출력 : vocab.txt
 
 ```
 진짜 2781
@@ -98,9 +99,6 @@ done
   } CREC;
 ```
 
-
-
-
 ```
 	-verbose <int>
 		Set verbosity: 0, 1, or 2 (default)
@@ -125,9 +123,9 @@ Example usage:
 ./cooccur -verbose 2 -symmetric 0 -window-size 10 -vocab-file vocab.txt -memory 8.0 -overflow-file tempoverflow < corpus.txt > cooccurrences.bin
 ```
 
-example
-./cooccur -verbose 2 -symmetric 0 -window-size 10 -vocab-file vocab.txt -memory 8.0 -overflow-file tempoverflow < corpus.txt > cooccurrence.bin
-1438704  6월 29 15:34 cooccurrence.bin ← 생성됨
+    * example
+    * ./cooccur -verbose 2 -symmetric 0 -window-size 10 -vocab-file vocab.txt -memory 8.0 -overflow-file tempoverflow < corpus.txt > cooccurrence.bin
+    * 1438704  6월 29 15:34 cooccurrence.bin ← 생성됨
 
 
 # shuffle
@@ -185,9 +183,8 @@ example
 		Filename, excluding extension, for squared gradient output; default gradsq
 	-save-gradsq <int>
 		Save accumulated squared gradients; default 0 (off); ignored if gradsq-file is specified
-```
-    * Example usage:
-    ```
+
+Example usage:
 ./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2
     ```
 
