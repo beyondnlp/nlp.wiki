@@ -202,7 +202,18 @@ Example usage:
 
     * example>
 ```
-./glove -input-file cooccurrences.shuf.bin -vocab-file vocab.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2
+./glove -input-file cooccurrences.shuf.bin \
+-vocab-file vocab.txt \
+-save-file vectors \
+-gradsq-file gradsq \
+-verbose 2 \
+-vector-size 100 \
+-threads 16 \
+-alpha 0.75\
+-x-max 100.0 \
+-eta 0.05 \
+-binary 2 \
+-model 2
 ```
     * output>
  1652368080 6월 29 15:37 vectors.bin
