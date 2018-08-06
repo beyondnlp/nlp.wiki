@@ -24,3 +24,4 @@ int* twoSum(int* nums, int numsSize, int target) {
 
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no1.png)
