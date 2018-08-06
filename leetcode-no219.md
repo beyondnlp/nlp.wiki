@@ -39,3 +39,4 @@ bool containsNearbyDuplicate(int* nums, int numsSize, int k) {
     return false;
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no219.png)
