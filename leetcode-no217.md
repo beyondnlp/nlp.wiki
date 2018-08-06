@@ -19,3 +19,4 @@ bool containsDuplicate(int* nums, int numsSize) {
     return false;
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no217.png)
