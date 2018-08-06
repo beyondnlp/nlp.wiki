@@ -18,3 +18,4 @@ bool isPalindrome(int x) {
     return true;
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no9.png)
