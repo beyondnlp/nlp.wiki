@@ -1,1 +1,1 @@
-LEETCODE
+https://github.com/beyondnlp/nlp/wiki/leetcode-no1
