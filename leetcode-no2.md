@@ -90,3 +90,5 @@ struct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {
     return head.next;
 }
 ```
+
+![](https://github.com/beyondnlp/nlp/blob/master/no2.png)
