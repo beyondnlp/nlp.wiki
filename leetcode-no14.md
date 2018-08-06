@@ -23,3 +23,4 @@ char* longestCommonPrefix(char** strs, int strsSize) {
     return ret;
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no14.png)
