@@ -47,3 +47,4 @@ double findMedianSortedArrays(int* nums1, int nums1Size, int* nums2, int nums2Si
 
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no4.png)
