@@ -18,5 +18,12 @@
  
 
 ![Transformer Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
+* root(Dk) = scaling Factor
+
+
+(1). Query : Input,  Key : Input Vec,  Value : Input
+(2). Query : Output, Key : Output, Value : Output Hidden
+(3). Query : Output Vec, Key : Input Vec , Value : Input Hidden
+
 
 ![Transformer Demension ](https://github.com/beyondnlp/nlp/blob/master/attention_demension.png)
