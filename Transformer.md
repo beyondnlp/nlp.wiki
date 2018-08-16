@@ -1,1 +1,1 @@
-https://github.com/beyondnlp/nlp/blob/master/transformer-architecture.png
+![Transformer](https://github.com/beyondnlp/nlp/blob/master/transformer-architecture.png)
