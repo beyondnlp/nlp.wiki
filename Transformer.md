@@ -16,3 +16,7 @@
   * Linear은 Fully Connected Netword를 의미
   * MH은 3개의 input이 존재 ( Q, K, V )
  
+
+![Transformer Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
+
+![Transformer Demension ](https://github.com/beyondnlp/nlp/blob/master/attention_demension.png)
