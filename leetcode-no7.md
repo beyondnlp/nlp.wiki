@@ -18,3 +18,4 @@ int reverse(int x) {
     return 0;
 }
 ```
+![](https://github.com/beyondnlp/nlp/blob/master/no7.png)
