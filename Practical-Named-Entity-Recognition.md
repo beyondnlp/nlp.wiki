@@ -18,7 +18,8 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 alignmnet은 일반적으로 기계번역에 source language와 target langage간에 매핑할때 자주 사용하는 개념인데
 NER을 하게 되도 비슷한 문제를 만나게 된다.
 NER 코퍼스는 Plain txt형식으로 돼 있고 Entity는 <>로 둘어쌓인 형태이다.
-예시)
+
+예시:
 
 ```
 오늘 <김어준의 뉴스공장:ETC_PROGRAM>을 들었다.
