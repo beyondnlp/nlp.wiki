@@ -7,7 +7,7 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 카테고리에는 인물, 기관, 지역, 시간 표현, 수량, 통화, 퍼센트 등을 의미한다.
 
 ```
-1. NER을 계속 변한다. update가 중요하다.
+1. NER은 계속 변한다. update가 중요하다.
   - 인식해야 될 NE(영화명, 인명 등 )이 계속 변한다.
 2. 기계학습은 논문쓰기는 좋은데 서비스의 요구사항을 맞추는데은 단독으로는 불충분하다.
 3. 규칙기반도 단독으로는 서비스에 사용하기에는 재현율이 문제가 될수 있다.
