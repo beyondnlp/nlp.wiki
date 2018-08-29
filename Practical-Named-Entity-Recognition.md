@@ -2,8 +2,18 @@
 ```
 Named-entity recognition (NER) (also known as entity identification, entity chunking and entity extraction) is a subtask of information extraction that seeks to locate and classify named entities in text into pre-defined categories such as the names of persons, organizations, locations, expressions of times, quantities, monetary values, percentages, etc.
 ```
+
 요약하면 NER은 텍스트에서 기 정의된 카테고리의 위치와 어떤 Entities를 분류하는 작업이다.
 카테고리에는 인물, 기관, 지역, 시간 표현, 수량, 통화, 퍼센트 등을 의미한다.
+
+```
+# NER을 계속 변한다. update가 중요하다.
+# 기계학습은 논문쓰기는 좋은데 서비스의 요구사항을 맞추는데은 단독으로는 불충분하다ㅏ.
+# 규칙기반도 단독으로는 서비스에 사용하기에는 재현율이 문제가 될수 있다.
+  -  규칙기반의 한계로 인해 짧은 음절은 규칙에서 배제하는 경우가 일반적이다 
+# 서비스는 쉽지 설치해서 사용해야 하고 경우에 따라 수정이 용이해야 한다. 그래서 서비스를 염두해 둔다면 decoder를 직접 개발하고
+속도 튜닝도 병행한다.
+```
 
 
 이 글에서는 NER를 실무에 사용하기 위해 개발할 때 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
