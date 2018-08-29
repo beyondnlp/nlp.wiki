@@ -75,6 +75,138 @@ NER을 여러 번 테스트한 결과 성능은 label의 개수에 반 비례한
 
 
 
+기계학습
+CRF로 학습방법을 정했다면
+CRF++, CRFSUITE 정도의 라이브러리를 사용할수 있다.
+CRF++은 정확도가 상대적으로 높긴하지만 10만 건 이상에서는 학습 속도가 너무 느려 사용하기 어렵다.( 물론 적은 데이터에서는 사용할만한다 )
+CRFSUITE는 single thread임에도 상당히 빠르다.
 
+난 데이터가 10만 정도여서 CRFSUITE를 선택했다.
+CRFSUITE는 3가지 모드를 지원한다.
+learn : 학습용
+tag : 테스트용
+dump : 모델을 txt 파일로 변환
+
+crfsuite를 통해 model을 dump하면
+다음과 같은 형식의 파일이 만들어진다.
+* http://www.chokkan.org/software/crfsuite/tutorial.html
+```
+FILEHEADER = {
+  magic: lCRF
+  size: 28242501
+  type: FOMC
+  version: 100
+  num_features: 0
+  num_labels: 23
+  num_attrs: 338547
+  off_features: 0x30
+  off_labels: 0x8B4EE4
+  off_attrs: 0x8B5A0C
+  off_labelrefs: 0x169C145
+  off_attrrefs: 0x169C515
+}
+
+LABELS = {
+      0: B-NP
+      1: B-PP
+      2: I-NP
+      3: B-VP
+      4: I-VP
+      5: B-SBAR
+      6: O
+      7: B-ADJP
+      8: B-ADVP
+      9: I-ADVP
+     10: I-ADJP
+     11: I-SBAR
+     12: I-PP
+     13: B-PRT
+     14: B-LST
+     15: B-INTJ
+     16: I-INTJ
+     17: B-CONJP
+     18: I-CONJP
+     19: I-PRT
+     20: B-UCP
+     21: I-UCP
+     22: I-LST
+}
+
+ATTRIBUTES = {
+      0: U00=
+      1: U01=
+      2: U02=Confidence
+      3: U03=in
+      4: U04=the
+      5: U05=/Confidence
+      6: U06=Confidence/in
+      7: U10=
+... (snip) ...
+}
+
+TRANSITIONS = {
+  (1) B-NP --> B-NP: 2.327985
+  (1) B-NP --> B-PP: 4.391125
+  (1) B-NP --> I-NP: 30.372649
+  (1) B-NP --> B-VP: 7.725525
+  (1) B-NP --> B-SBAR: 1.821388
+  (1) B-NP --> O: 3.805715
+  (1) B-NP --> B-ADJP: 4.801651
+  (1) B-NP --> B-ADVP: 3.842473
+... (snip) ...
+}
+
+TRANSITIONS_FROM_BOS = {
+  (2) BOS --> B-NP: 17.875605
+  (2) BOS --> B-PP: -0.318745
+  (2) BOS --> I-NP: -4.387101
+  (2) BOS --> B-VP: -0.383031
+  (2) BOS --> I-VP: -1.163315
+  (2) BOS --> B-SBAR: 1.368176
+  (2) BOS --> O: 2.783132
+... (snip) ...
+}
+
+TRANSITIONS_TO_EOS = {
+  (3) B-NP --> EOS: 16.156051
+  (3) B-PP --> EOS: -1.045312
+  (3) I-NP --> EOS: -2.762051
+  (3) B-VP --> EOS: -0.767247
+  (3) I-VP --> EOS: -1.113502
+  (3) B-SBAR --> EOS: -2.407145
+  (3) O --> EOS: 4.131429
+... (snip) ...
+}
+
+STATE_FEATURES = {
+  (0) U00= --> B-NP: -2.622045
+  (0) U00= --> B-PP: -1.562976
+  (0) U00= --> I-NP: -2.555526
+  (0) U00= --> B-VP: -1.329829
+  (0) U00= --> I-VP: -1.152970
+  (0) U00= --> B-SBAR: -2.590170
+  (0) U00= --> O: -1.584688
+  (0) U00= --> B-ADJP: -1.526879
+... (snip) ...
+}
+```
+crfsuite로 학습하고 dump를 이용해 모델을 텍스트 형식으로 내린이후에
+해당 파일을 사용하겨 decoder를 개발한다.
+
+decoder개발시 주의할 내용
+crfsuite에서 __BOS__, __EOS__는 학습시 feature중 하나로 사용한다.
+개발자가 tutorial로 만들어 놓은 chunking.py나 ner.py를 보면
+문장의 시작 형태소와 마지막 형태서에 __BOS__, __EOS__를 각각 추가하는 것을 볼수 있다.
+참고
+[chunking.py](https://github.com/chokkan/crfsuite/blob/master/example/chunking.py)
+그래서 Node를 구성할때
+BOS난 EOS를 따로 만들 필요가 없다.
+'미션 임파서블' 이라는 두 어절(형태소)를 decoder에서 분석할때
+미션에 해당하는 feature의 확률들의 곱과
+임파서블에 해당하는 feature의 확률들의 곱
+그리고 미션이 가질수 있는 label과 임파서블이 가질수 있는 label의 전이 확률이 있으면
+decoder는 개발이 완료된다.
+개발할 당시 dump 데이터와 crfsuite tag의 실제 코드에서 출려되는 확률값을 비교해보면
+간간히 소수점 5째 자리에서 1씩 차이가 나는데 아마도 자릿수 문제로 보인다.
 
 
