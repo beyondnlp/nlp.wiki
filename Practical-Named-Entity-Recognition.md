@@ -8,6 +8,7 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 
 ```
 # NER을 계속 변한다. update가 중요하다.
+  - 인식해야 될 NE(영화명, 인명 등 )이 계속 변한다.
 # 기계학습은 논문쓰기는 좋은데 서비스의 요구사항을 맞추는데은 단독으로는 불충분하다.
 # 규칙기반도 단독으로는 서비스에 사용하기에는 재현율이 문제가 될수 있다.
   - 규칙기반의 한계때문에 짧은 음절은 규칙에서 배제하는 경우가 일반적이다 
