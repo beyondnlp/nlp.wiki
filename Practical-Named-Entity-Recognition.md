@@ -19,9 +19,11 @@ alignmnet은 일반적으로 기계번역에 source language와 target langage�
 NER을 하게 되도 비슷한 문제를 만나게 된다.
 NER 코퍼스는 Plain txt형식으로 돼 있고 Entity는 <>로 둘어쌓인 형태이다.
 예시)
+
 ```
 오늘 <김어준의 뉴스공장:ETC_PROGRAM>을 들었다.
 ```
+
 그런데 이후에 다시 설명하겠지만 NER을 하기 위해서는 형태소 분석이 선행된다.
 어절의 경계를 만들기 위해서도 그렇고 CRF로 학습하기 위한 CONLL[CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) 형식의 데이터를 만들기 위해서도 필요한 작업이다.
 
@@ -35,17 +37,21 @@ gazette는 NER의 기분석 사전이라고 생각하면 된다.
 이제 다른 문제를 살펴보겠다. 
 아래의 문장이 학습 데이터에 있다고 치자
 
+
 '''
 <김어준의 뉴스공장:ETC_PROGRAM>
 ```
+
 요구사항에는 ETC_PROGRAM은 사용하지 않을 경우
 김어준의 뉴스공장은 Named Entity에서 해제가 되고
 수작업을 거치지 않는 한 김어준은 PERSON으로 태깅되지 않는다.
 
 아래와 같이 문서가 변경될 것이다.
+
 ```
 김어준의 뉴스공장
 ```
+
 즉 학습 데이터에서
 '김어준'은 태깅이 되기도 하고 되지 않기도 하는 일관성 문제가 야기된다.
 
