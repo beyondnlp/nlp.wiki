@@ -1,3 +1,5 @@
+# crfsuite
+    * http://www.chokkan.org/software/crfsuite/
 # crfsuite learn  [옵션] [학습문서]
 * -m 모델명
 * -g N : N개의 그룹으로 학습문서를 분리
