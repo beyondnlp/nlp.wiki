@@ -61,4 +61,7 @@ logx는 미분하면 1/x가 되고
 # reference
 * 합성함수 미분
   * http://bhsmath.tistory.com/184
-  * 편미분 기호 : https://ko.wikipedia.org/wiki/%E2%88%82
+* 편미분 기호
+  * https://ko.wikipedia.org/wiki/%E2%88%82
+* 지수/로그함수 미분 
+  * https://m.blog.naver.com/PostView.nhn?blogId=sbssbi69&logNo=90164383593&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F
