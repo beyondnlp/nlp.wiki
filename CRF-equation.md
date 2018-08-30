@@ -4,21 +4,56 @@ CRF와 관련된 글 중에 가장 정리가 잘 된 블로그이다.
 그리고 수식을 유도하는 과정이 나오는데 이해를 하기 위해 수식을 정리한다.
 
 
+아래 수식 전개를 이해 하기 위해서는 다음 두 가지를 먼저 알아야 한다.
+첫번째는 합성함수의 미분이다.
+합성함수의 미분이란
+f(g(x))를 미분하면
+f'(g(x))*g'(x)가 된다.
 
+두번째는 로그함수의 미분이다. 
+log(x)를 미분하면 1/x가 된다.
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
+위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
+두개 모두 log( a/b )와 같은 형식인데 앞에 있는 log가 사라진 이유는
+log( exp(a)/b  ) 이기 때문이다. 
+
+log(a/b) = log(a) - log(b)이기 때문에
+
+log( exp(a)/b  )=log(exp(a)) - log(b)가 되고
+log*exp=1이기 때문에
+a - log(b)로 유도된다.
+
+그렇게 전개된 식은 A, B, C로 각각 분리해서 설명하면 
+
 # A
 ![A 편미분](https://github.com/beyondnlp/nlp/blob/master/picA.png)
+람다로 미분하는 것이기 때문에 람다가 사라지는 것이고
+B를 하나씩 살펴보자
 
 # B
 ![B1 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-1.png)
-![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
-![B3 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-3.png)
-![B4 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-4.png)
+logZ(x) = 위에서 설명한 합성함수 미분으로 전개할수 있다.
 
+logx는 미분하면 1/x가 되고
+다시 내부의 Z(x)를 미분하면 된다.
+아직 Z(x)는 미분해야 하기 때문에 
+∂Z(x)/∂λ가 된다.
+
+![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
+두번째 줄도 합성함수의 미분이기 때문에 
+![f](https://github.com/beyondnlp/nlp/blob/master/f(y,y,x,j))가 곱해진다
+
+![B3 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-3.png)
+세번째줄은 다음 수식을 유도하기 위해 normalize 변수 1/Z를 뒤로 옮긴다.
+![B4 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-4.png)
+가운데 부분이 P(y|x)로 치환한다.
+아래 그림 참고
+![P(Y|X)](https://github.com/beyondnlp/nlp/blob/master/P(Y|X).png)
 # C
 ![C 편미분](https://github.com/beyondnlp/nlp/blob/master/picC.png)
 
 # reference
 * 합성함수 미분
   * http://bhsmath.tistory.com/184
+  * 편미분 기호 : https://ko.wikipedia.org/wiki/%E2%88%82
