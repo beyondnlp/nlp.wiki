@@ -224,3 +224,5 @@ decoder는 개발이 완료된다.
 간간히 소수점 5째 자리에서 1씩 차이가 나는데 아마도 자릿수 문제로 보인다.
 
 
+# reference
+    * [usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
