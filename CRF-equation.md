@@ -49,7 +49,7 @@ logx는 미분하면 1/x가 되고
 ![B4 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-4.png)
 가운데 부분이 P(y|x)로 치환한다.
 아래 그림 참고
-![P(Y|X)](https://github.com/beyondnlp/nlp/blob/master/P(Y|X).png)
+![P(Y|X)](https://github.com/beyondnlp/nlp/blob/master/p(y|x).png)
 # C
 ![C 편미분](https://github.com/beyondnlp/nlp/blob/master/picC.png)
 
