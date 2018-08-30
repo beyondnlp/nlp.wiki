@@ -1,3 +1,4 @@
+![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/Likelihood.png)
 ![A 편미분](https://github.com/beyondnlp/nlp/blob/master/picA.png)
 ![B1 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-1.png)
 ![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
