@@ -55,7 +55,7 @@ The maximum number of trials for the line search algorithm.
 ```
 cross-validation을 실행중일때는 model파일이 생성되지 않음
 - 을 stdin으로 사용할수 있음
-``
+```
 # crfsuite tag [옵션] [테스트문서]
 * -m 모델명 : 테스트에 사용할 모델
 * -t : 모델 평가 결과 리포트
@@ -81,6 +81,7 @@ signed VBD B-VP
 a DT B-NP
 $
 ```
+
 # chunking.py output
 ```
 B-NP    w[0]=Rockwell   w[1]=International  w[2]=Corp.  w[0]|w[1]=Rockwell|International    pos[0]=NNP  pos[1]=NNP  pos[2]=NNP  pos[0]|pos[1]=NNP|NNP   pos[1]|pos[2]=NNP|NNP   pos[0]|pos[1]|pos[2]=NNP|NNP|NNP    __BOS__
