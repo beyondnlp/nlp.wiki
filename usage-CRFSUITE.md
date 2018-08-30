@@ -1,5 +1,5 @@
 # crfsuite learn  [옵션] [학습문서]
-* - m 모델명
+* -m 모델명
 * -g N : N개의 그룹으로 학습문서를 분리
 * -x : cross-validation을 하기 위한 옵션
 * -p key=val :  내부의 프로퍼티를 설정하기 위한 옵션( ex> mincount설정 )
