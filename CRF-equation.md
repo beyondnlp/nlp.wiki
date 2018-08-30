@@ -52,6 +52,7 @@ logx는 미분하면 1/x가 되고
 ![P(Y|X)](https://github.com/beyondnlp/nlp/blob/master/p(y|x).png)
 # C
 ![C 편미분](https://github.com/beyondnlp/nlp/blob/master/picC.png)
+람다로 미분하면 2λ가 되고 분자분모에 모두 2가 있으니 약분이 되어 최종식이 된다.
 
 # reference
 * 합성함수 미분
