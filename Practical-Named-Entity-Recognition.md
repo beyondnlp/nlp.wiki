@@ -225,4 +225,4 @@ decoder는 개발이 완료된다.
 
 
 # reference
-    * [usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
+[usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
