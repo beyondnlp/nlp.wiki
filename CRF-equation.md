@@ -15,6 +15,7 @@ log(x)를 미분하면 1/x가 된다.
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
 위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
+
 두개 모두 log( a/b )와 같은 형식인데 앞에 있는 log가 사라진 이유는
 log( exp(a)/b  ) 이기 때문이다. 
 
