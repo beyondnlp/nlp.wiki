@@ -42,7 +42,7 @@ logx는 미분하면 1/x가 되고
 
 ![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
 두번째 줄도 합성함수의 미분이기 때문에 
-![f](https://github.com/beyondnlp/nlp/blob/master/f(y,y,x,j))가 곱해진다
+![f](https://github.com/beyondnlp/nlp/blob/master/F(y%2Cy%2Cx%2Cj).png)가 곱해진다
 
 ![B3 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-3.png)
 세번째줄은 다음 수식을 유도하기 위해 normalize 변수 1/Z를 뒤로 옮긴다.
