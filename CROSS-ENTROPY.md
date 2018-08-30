@@ -1,3 +1,6 @@
+* 골빈해커의 3분 딥러닝
+https://books.google.co.kr/books?id=GXg3DwAAQBAJ&pg=PA213&lpg=PA213&dq=cross+entropy+%EA%B3%A8%EB%B9%88%ED%95%B4%EC%BB%A4&source=bl&ots=D6OTcV3x-C&sig=cOsIs23raypoztT4mIjgFRfh2lI&hl=ko&sa=X&ved=2ahUKEwid8bCUzJPdAhWWd94KHdajBfcQ6AEwAXoECAkQAQ#v=onepage&q=cross%20entropy%20%EA%B3%A8%EB%B9%88%ED%95%B4%EC%BB%A4&f=false
+
 ```
 정답(Y)이 아래와 같고
 [[ 1 0 0 ], [ 0 0 1 ]]
