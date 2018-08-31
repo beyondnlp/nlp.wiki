@@ -19,8 +19,11 @@ log(x)를 미분하면 1/x가 된다.
 두개 모두 log( a/b )와 같은 형식인데 앞에 있는 log가 사라진 이유는
 log( exp(a)/b  ) 이기 때문이다. 
 
-log(a/b) = log(a) - log(b)바꿀수 있고
-log( exp(a)/b  )=log(exp(a)) - log(b)가 된다.
+log(a/b) = log(a) - log(b)바꿀수 있다.
+위 수식에 대입하면
+
+log( exp(a)/b  ) = 
+log(exp(a)) - log(b)가 된다.
 
 ```
 log(exp(a))=exp(log(a))=a
