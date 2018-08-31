@@ -43,12 +43,12 @@ B를 하나씩 살펴보자
 ![B1 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-1.png)
 logZ(x) = 위에서 설명한 합성함수 미분으로 전개할수 있다.
 
-전체를 미분하고 내부를 미분한다
-logZ(x)에서 Z(x)를 a라고 하면
+전체를 미분하고 내부를 미분한다.
+
+logZ(x)에서 Z(x)를 a라고 하자.
 loga를 미분하면 1/a가 되고
-다시 내부 a 즉 Z(x)를 미분하면 된다.
-아직 Z(x)는 미분해야 하기 때문에 
-∂Z(x)/∂λ로 표현된다.
+다시 내부 a 즉 Z(x)를 미분한다.
+이를 ∂Z(x)/∂λ로 표현한다.
 
 ![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
 
