@@ -67,7 +67,7 @@ log(a)를 미분하면 1/a가 되고
 
 
 ![B3 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-3.png)
-세번째줄은 다음 수식을 유도하기 위해 normalize 변수 1/Z를 뒤로 옮긴다. ([교환법칙](http://100.daum.net/encyclopedia/view/b02g1763a) )
+세번째줄은 다음 수식을 유도하기 위해 normalize 변수 1/Z를 뒤로 옮긴다. ( [교환법칙](http://100.daum.net/encyclopedia/view/b02g1763a) )
 
 ![B4 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-4.png)
 가운데 부분이 P(y|x)로 치환한다.
