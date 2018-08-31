@@ -19,10 +19,11 @@ log(x)를 미분하면 1/x가 된다.
 두개 모두 log( a/b )와 같은 형식인데 앞에 있는 log가 사라진 이유는
 log( exp(a)/b  ) 이기 때문이다. 
 
-log(a/b) = log(a) - log(b)이기 때문에
-
-log( exp(a)/b  )=log(exp(a)) - log(b)가 되고
-log*exp=1이기 때문에
+log(a/b) = log(a) - log(b)바꿀수 있고
+log( exp(a)/b  )=log(exp(a)) - log(b)가 된다
+‘’’
+log(exp(a))=exp(log(a))=a
+‘’’
 a - log(b)로 유도된다.
 그리고 큰괄호를 없애기 위해 Σ를 분배법칙에 의해 최종식으로 유도된다.
 ```
@@ -33,9 +34,9 @@ a - log(b)로 유도된다.
 
 # A
 ![A 편미분](https://github.com/beyondnlp/nlp/blob/master/picA.png)
-람다로 미분하는 것이기 때문에 람다가 사라지는 것이고
-B를 하나씩 살펴보자
+람다로 미분하는 것이기 때문에 1차항 람다가 사라진다
 
+B를 하나씩 살펴보자
 # B
 ![B1 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-1.png)
 logZ(x) = 위에서 설명한 합성함수 미분으로 전개할수 있다.
