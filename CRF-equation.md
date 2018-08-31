@@ -44,7 +44,7 @@ a - log(b)로 유도된다.
 
 # A
 ![A 편미분](https://github.com/beyondnlp/nlp/blob/master/picA.png)
-람다로 미분하는 것이기 때문에 1차항 람다가 사라진다
+1차항 람다를 미분하면 1이기 때문에 생략한다.
 
 B를 하나씩 살펴보자
 # B
