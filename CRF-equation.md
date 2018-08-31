@@ -14,11 +14,11 @@ f'(g(x))*g'(x)가 된다.
 log(x)를 미분하면 1/x가 된다.
 
 * 세번째 로그/지수함수
-  * log(xy) =  log(x) + log(y)     exp(x+y) = exp(x)*exp(y)
-  * log(x/y) = log(x) - log(y)     exp(x-y) = exp(x)/exp(y)
-  * log(X^b) =  b*log(x)           exp(-x) = 1/exp(x)
-  * log(1) = 0                     exp(0) = 1
-  * log(exp(X)) = exp(log(x)) = x  
+* log(xy) =  log(x) + log(y),     exp(x+y) = exp(x)*exp(y)
+* log(x/y) = log(x) - log(y),     exp(x-y) = exp(x)/exp(y)
+* log(X^b) =  b*log(x),           exp(-x) = 1/exp(x)
+* log(1) = 0,                     exp(0) = 1
+* log(exp(X)) = exp(log(x)) = x  
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
 위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
