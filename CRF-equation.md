@@ -4,7 +4,7 @@ CRF와 관련된 글 중에 가장 정리가 잘 된 블로그이다.
 그리고 수식을 유도하는 과정이 나오는데 이해를 하기 위해 수식을 정리한다.
 
 
-아래 수식 전개를 이해 하기 위해서는 다음 두 가지를 먼저 알아야 한다.
+아래 수식 전개를 이해 하기 위해서는 다음 세 가지를 먼저 알아야 한다.
 * 첫번째는 합성함수의 미분이다.
 합성함수의 미분이란
 f(g(x))를 미분하면
@@ -12,6 +12,13 @@ f'(g(x))*g'(x)가 된다.
 
 * 두번째는 로그함수의 미분이다. 
 log(x)를 미분하면 1/x가 된다.
+
+* 세번째 로그/지수함수
+  * log(xy) =  log(x) + log(y)     exp(x+y) = exp(x)*exp(y)
+  * log(x/y) = log(x) - log(y)     exp(x-y) = exp(x)/exp(y)
+  * log(X^b) =  b*log(x)           exp(-x) = 1/exp(x)
+  * log(1) = 0                     exp(0) = 1
+  * log(exp(X)) = exp(log(x)) = x  
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
 위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
