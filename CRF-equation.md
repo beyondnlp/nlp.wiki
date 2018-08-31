@@ -23,10 +23,10 @@ log(a/b) = log(a) - log(b)바꿀수 있다.
 위 수식에 대입하면
 
 log( exp(a)/b  ) = 
-log(exp(a)) - log(b)가 된다.
+log( exp(a) ) - log(b)가 된다.
 
 ```
-log(exp(a))=exp(log(a))=a
+log( exp(a) )=exp( log(a) ) = a
 ```
 
 a - log(b)로 유도된다.
@@ -49,7 +49,7 @@ logZ(x) = 위에서 설명한 합성함수 미분으로 전개할수 있다.
 전체를 미분하고 내부를 미분한다.
 
 logZ(x)에서 Z(x)를 a라고 하자.
-loga를 미분하면 1/a가 되고
+log(a)를 미분하면 1/a가 되고
 다시 내부 a 즉 Z(x)를 미분한다.
 이를 ∂Z(x)/∂λ로 표현한다.
 
