@@ -16,7 +16,7 @@ CRF와 관련된 글 중에 가장 정리가 잘 된 블로그이다.
     * log(x/y) = log(x) - log(y),     exp(x-y) = exp(x)/exp(y)
     * log(X^b) =  b*log(x),           exp(-x) = 1/exp(x)
     * log(1) = 0,                     exp(0) = 1
-    * log(exp(X)) = exp(log(x)) = x  
+    * log(exp(x)) = exp(log(x)) = x  
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
 위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
