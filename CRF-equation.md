@@ -20,10 +20,12 @@ log(x)를 미분하면 1/x가 된다.
 log( exp(a)/b  ) 이기 때문이다. 
 
 log(a/b) = log(a) - log(b)바꿀수 있고
-log( exp(a)/b  )=log(exp(a)) - log(b)가 된다
-‘’’
+log( exp(a)/b  )=log(exp(a)ㅑ) - log(b)가 된다.
+
+```
 log(exp(a))=exp(log(a))=a
-‘’’
+```
+
 a - log(b)로 유도된다.
 그리고 큰괄호를 없애기 위해 Σ를 분배법칙에 의해 최종식으로 유도된다.
 ```
