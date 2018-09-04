@@ -23,15 +23,16 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 
 우선 임의의 학습 코퍼스가 존재한다.
 학습 코퍼스의 양은 10만 정도이고
-총 15개의 대표태그 카테고리로 태깅이 돼 있다.( 세부 태그는 50여개 )
+총 15개의 대표 카테고리로 태깅이 돼 있다.( 세부 태그는 50여개 )
 그런데 내가 사용할려고 하는 것은 대표태그가 아니고 세부 태그 중 20여개를 사용하고자 한다.
 [NER 에트리 태그셋](http://aiopen.etri.re.kr/data/003.%EA%B0%9C%EC%B2%B4%EB%AA%85%EC%9D%B8%EC%8B%9D_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf)
 
 * 첫번째 난관
+
 우리가 만나는 첫번째 난관은 alignment이다.
 alignmnet는 일반적으로 기계번역에 source language와 target langage간에 매핑할때 자주 사용하는 개념인데
 NER을 하게 되도 비슷한 문제를 만나게 된다.
-NER 코퍼스는 <>로 둘어쌓인 형태 Entity가 포함된 Plain txt형식으로 돼 있다.
+NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있다.
 
 예시:
 ```
@@ -82,10 +83,10 @@ NER을 여러 번 테스트한 결과 성능은 label의 개수에 반 비례한
 4. 조건1 <*> 조건2
 5. * <대상> *
 
-그리고 다어절의 경우는 [Aho Corasick](https://ko.wikipedia.org/wiki/%EC%95%84%ED%98%B8_%EC%BD%94%EB%9D%BC%EC%8B%9D_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)으로 매칭한다.
-다만 주의할 점은 어절의 경에 있는지 확인이 필요한다.
+그리고 다어절의 경우는 [Aho Corasick](https://ko.wikipedia.org/wiki/%EC%95%84%ED%98%B8_%EC%BD%94%EB%9D%BC%EC%8B%9D_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)(이하 AC)으로 매칭한다.
+다만 주의할 점은 어절의 경계에 있는지 확인이 필요한다.
 
-* NE는 짧을수록 NE의 중의성이 높아지고 길어질수록 낮아진다. 따라서 위 5가지 조건은 형태소 단위( 짧은 NE )일때 적용하고
+* NE는 짧을수록 NE 중의성이 높아지고 길어질수록 낮아진다. 따라서 위 5가지 조건은 형태소 단위( 짧은 NE )일때 적용하고
 * 긴 NE( category가 1개 인 경우 )는 AC를 사용하여 한번에 처리한다.
 
 기계학습
