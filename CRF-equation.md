@@ -39,7 +39,7 @@ log( exp(x) )=exp( log(x) ) = x
 
 # A
 ![A 편미분](https://github.com/beyondnlp/nlp/blob/master/picA.png)
-1차항 람다를 미분하면 1이기 때문에 생략한다.
+1차항 λ를 미분하면 1이기 때문에 생략한다.
 
 B를 하나씩 살펴보자
 # B
@@ -62,7 +62,9 @@ log(x)를 미분하면 1/x가 된다.
 
 
 두번째 줄도 합성함수의 미분이기 때문에 
-![f](https://github.com/beyondnlp/nlp/blob/master/F(y%2Cy%2Cx%2Cj).png)가 곱해진다
+![f](https://github.com/beyondnlp/nlp/blob/master/F(y%2Cy%2Cx%2Cj).png)가 곱해진다. 
+첨언하면 위 설명은 f(g(x))에서 g’(x)에 해당하는 부분으로 λ에 대해 미분하면 λ를 포함한 시그마는 사라진다.
+
 ```
 {f(g(x))}` = f`(g(x)) * g'(x)
 f(g(xx))를 미분하면 f`(g(x))와 g`(x)의 곱이된다.
