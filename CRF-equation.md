@@ -18,22 +18,18 @@ CRF와 관련된 글 중에 가장 정리가 잘 된 블로그이다.
     * log(exp(x)) = exp(log(x)) = x  
 
 ![Likilyhood](https://github.com/beyondnlp/nlp/blob/master/L.png)
-위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.
+위 그림에서 첫번째 라인에서 두번째 라인으로 넘어갈때 앞쪽에는 log가 없고 뒤쪽은 log가 있다.( 뒤에 있는 수식만 로그함수이다 )
 
-두개 모두 log( a/b )와 같은 형식인데 앞에 있는 log가 사라진 이유는
-log( exp(a)/b  ) 이기 때문이다. 
-
-log(a/b) = log(a) - log(b)바꿀수 있다.
-위 수식에 대입하면
-
-log( exp(a)/b  ) = 
-log( exp(a) ) - log(b)가 된다.
+log(x/y)로 표시된 로그식은 log(x) - log(y)로 바꿀수 있다.
+그런데 위에서처럼 첫번째 항은 log가 사라진 이유는
+log(exp( x )) - log ( y )식에서
+log( exp( x ) ) = x이기 때문에
+x - log(y)형식으로 변환된 것이다. 
 
 ```
-log( exp(a) )=exp( log(a) ) = a
+log( exp(x) )=exp( log(x) ) = x
 ```
 
-a - log(b)로 유도된다.
 그리고 큰괄호를 없애기 위해 Σ를 분배법칙에 의해 최종식으로 유도된다.
 ```
 위 식의 네번째 줄 끝에도 -가 있고, 다섯번째 줄 시작에도 -가 있는데 오류인 것 같다.
@@ -56,13 +52,21 @@ logZ(x)에서 Z(x)를 a라고 하자.
 log(a)를 미분하면 1/a가 되고
 다시 내부 a 즉 Z(x)를 미분한다.
 이를 ∂Z(x)/∂λ로 표현한다.
+```
+(log(x))` = 1/x
+log(x)를 미분하면 1/x가 된다.
+```
 
 ![B2 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-2.png)
 
 
 두번째 줄도 합성함수의 미분이기 때문에 
 ![f](https://github.com/beyondnlp/nlp/blob/master/F(y%2Cy%2Cx%2Cj).png)가 곱해진다
-
+```
+{f(g(x))}` = f`(g(x)) * g'(x)
+f(g(xx))를 미분하면 f`(g(x))와 g`(x)의 곱이된다.
+ 
+```
 
 
 ![B3 편미분](https://github.com/beyondnlp/nlp/blob/master/picB-3.png)
