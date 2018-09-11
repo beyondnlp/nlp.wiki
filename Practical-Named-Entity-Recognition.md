@@ -1,4 +1,5 @@
-# [NER](https://en.wikipedia.org/wiki/Named-entity_recognition)의 정의
+# [NER]
+# 문제의 정의(https://en.wikipedia.org/wiki/Named-entity_recognition)의 정의
 ```
 Named-entity recognition (NER) (also known as entity identification, entity chunking and entity extraction) is a subtask of information extraction that seeks to locate and classify named entities in text into pre-defined categories such as the names of persons, organizations, locations, expressions of times, quantities, monetary values, percentages, etc.
 ```
@@ -7,24 +8,24 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 카테고리는 인물, 기관, 지역, 시간 표현, 수량, 통화, 퍼센트 등을 의미한다.
 
 ```
-1. NER은 계속 변한다. update가 중요하다.
+1. NER은 계속 변한다. 지속적인 update가 중요하다.
   - 서비스 상황에서 인식해야 될 NE(영화명, 인명 등 )가 계속 변한다.
-2. 기계학습은 논문쓰기는 좋은데 서비스의 요구사항을 맞추는데는 단독으로는 불충분하다.
-3. 규칙기반도 단독으로는 서비스에 사용하기에는 재현율이 문제가 될수 있다.
-  - 규칙기반의 한계 때문에 짧은 음절은 규칙에서 배제하는 경우가 일반적이다 
+2. 기계학습은 서비스의 요구사항을 맞추는데는 단독으로는 불충분하다. 빠른 대응 손쉬운 튜닝이 어렵다.
+3. 규칙기반 역시 단독으로는 서비스 사용이 어렵다. 규칙기반은 일반적으로 재현율이 문제가 될수 있다.
+  - 재현율에 문제가 생기는 원인 중 하나는 성능 이슈때문에 짧은 음절은 규칙에서 배제하는 경우가 일반적이다 
 4. 서비스는 쉽게 설치해서 사용해야 하고 경우에 따라 수정이 용이해야 한다.
-# 그래서 서비스를 염두해 둔다면 decoder를 직접 개발하고 속도 튜닝도 병행한다.
+# 그래서 서비스를 염두해 둔다면 ML로 학습을 하더라도 decoder를 직접 개발하고 속도 튜닝도 병행한다. 가능하면
 ```
 
 
-이 글에서는 NER를 실무에 사용하기 위해 개발할 때 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
+이 글에서는 NER을 실무에 겪은 개발할 때 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
 
 이해를 돕기 위해 다음과 같은 내용을 가정한다.
 
 우선 임의의 학습 코퍼스가 존재한다.
-학습 코퍼스의 양은 10만 정도이고
+학습 코퍼스의 양은 10만 정도이다.
 총 15개의 대표 카테고리로 태깅이 돼 있다.( 세부 태그는 50여개 )
-그런데 내가 사용할려고 하는 것은 대표태그가 아니고 세부 태그 중 20여개를 사용하고자 한다.
+그런데 내가 사용할려고 하는 것은 대표태그가 아니고 세부 태그이고 50여개 중 20여개를 사용하고자 한다.
 [NER 에트리 태그셋](http://aiopen.etri.re.kr/data/003.%EA%B0%9C%EC%B2%B4%EB%AA%85%EC%9D%B8%EC%8B%9D_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf)
 
 * 첫번째 난관
