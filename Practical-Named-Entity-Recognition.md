@@ -17,7 +17,7 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 # 그래서 서비스를 염두해 둔다면 ML로 학습을 하더라도 decoder를 직접 개발하고 속도 튜닝도 병행한다. 가능하면
 ```
 
-
+# 상황에 따라 만나는 문제들
 이 글에서는 NER개발시 실무에서 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
 
 이해를 돕기 위해 다음과 같은 내용을 가정한다.
@@ -103,7 +103,7 @@ NER을 여러 번 테스트한 결과 성능은 label의 개수에 반 비례한
 * NE는 짧을수록 NE 중의성이 높아지고 길어질수록 낮아진다. 따라서 위 5가지 조건은 형태소 단위( 짧은 NE )일때 적용하고
 * 긴 NE( category가 1개 인 경우 )는 AC를 사용하여 한번에 처리한다.
 
-기계학습
+# 기계학습
 CRF로 학습방법을 정했다면
 CRF++, CRFSUITE 정도의 라이브러리를 사용할수 있다.( 열거한 것 이외에도 CRF라이브러리는 많이 있다 )
 CRF++은 정확도가 상대적으로 높긴하지만 10만 건 이상에서는 학습 속도가 느려 사용하기 어렵다.( 물론 적은 데이터에서는 사용할만하다 )
@@ -226,6 +226,9 @@ crfsuite로 학습하고 dump를 이용해 모델을 텍스트 형식으로 내�
 crfsuite에서 __BOS__, __EOS__는 학습시 feature중 하나로 사용한다.
 개발자가 tutorial로 만들어 놓은 chunking.py나 ner.py를 보면
 문장의 시작 형태소와 마지막 형태서에 __BOS__, __EOS__를 각각 추가하는 것을 볼수 있다.
+
+crf++도 텍스트로 모델을 변환할수 있다. 디코더를 만든다면 중간에 컨버터만 있으면 어디에서 학습한 모델이건 사용이 가능하다.
+
 
 * 참고 [chunking.py](https://github.com/chokkan/crfsuite/blob/master/example/chunking.py)
 
