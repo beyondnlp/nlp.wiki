@@ -18,7 +18,7 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 ```
 
 
-이 글에서는 NER을 실무에 겪은 개발할 때 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
+이 글에서는 NER개발시 실무에서 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
 
 이해를 돕기 위해 다음과 같은 내용을 가정한다.
 
@@ -33,7 +33,7 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 우리가 만나는 첫번째 난관은 alignment이다.
 alignmnet는 일반적으로 기계번역에 source language와 target langage간에 매핑할때 자주 사용하는 개념인데
 NER을 하게 되도 비슷한 문제를 만나게 된다.
-NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있다.
+NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있엇다.
 
 예시:
 ```
@@ -42,31 +42,31 @@ NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형�
 그런데 이후에 다시 설명하겠지만 NER를 하기 위해서는 형태소 분석이 선행된다.
 어절의 경계를 확인하기 위해서도 필요하고 CRF 학습용 [CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) 형식의 데이터를 만들기 위해서도 필요하다.
 
-NER 코퍼스를 plain text(NE가 태깅되지 않은)로 만들고 이 문서를 형태소 분석을 한다.
+NER 코퍼스를 plain text(NE가 태깅되지 않은)로 만들고 형태소 분석을 한다.
 그러면 형태소 분석된 문자열이 만들어지고
 NER 원본 코퍼스에 alignment하는 작업을 해야 한다.
-이 작업은 어려운 작업은 아니지만 상당히 번거로운 작업이다.
-이 작업 이후에 학습 데이터에서 gazette를 추출한다.
+어려운 작업은 아니지만 상당히 번거로운 일이다.
+이후에 학습 데이터에서 gazette를 추출한다.
 gazette는 NER의 기분석 사전이라고 생각하면 된다.
 
 이제 다른 문제를 살펴보겠다. 
-아래의 문장이 학습 데이터에 있다고 치자
+아래외 같은 학습 데이터에 있다고 하자
 
 ```
 <김어준의 뉴스공장:ETC_PROGRAM>
 ```
 
 요구사항에는 ETC_PROGRAM은 사용하지 않을 경우
-김어준의 뉴스공장은 Named Entity에서 해제가 되고
+김어준의 뉴스공장은 Named Entity에서 해제가 된다
 수작업을 거치지 않는 한 김어준은 PERSON으로 태깅되지 않는다.
 
-아래와 같이 문서가 변경될 것이다.
+즉 아래와 같이 문서가 변경될 것이다.
 
 ```
 김어준의 뉴스공장
 ```
 
-즉 학습 데이터에서
+학습 데이터에서
 '김어준'은 태깅이 되기도 하고 되지 않기도 하는 일관성 문제가 야기된다.
 
 그럼 처음부터 50개의 세부 태그를 다 사용하면 어떤가?라고 질문할 수 있다.
