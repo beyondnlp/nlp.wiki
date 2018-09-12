@@ -1,5 +1,6 @@
 # [NER]
-# 문제의 정의(https://en.wikipedia.org/wiki/Named-entity_recognition)의 정의
+# 문제의 정의
+* https://en.wikipedia.org/wiki/Named-entity_recognition
 ```
 Named-entity recognition (NER) (also known as entity identification, entity chunking and entity extraction) is a subtask of information extraction that seeks to locate and classify named entities in text into pre-defined categories such as the names of persons, organizations, locations, expressions of times, quantities, monetary values, percentages, etc.
 ```
