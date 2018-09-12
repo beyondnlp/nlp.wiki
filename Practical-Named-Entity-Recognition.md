@@ -253,6 +253,9 @@ decoder는 개발이 완료된다.
 개발할 당시 dump 데이터와 crfsuite tag의 실제 코드에서 출려되는 확률값을 비교해보면
 간간히 소수점 5째 자리에서 1씩 차이가 나는데 아마도 자릿수 문제로 보인다.
 
+# 결과 화면
+* [NER RESULT](https://github.com/beyondnlp/nlp/blob/master/NER.png)
 
 # reference
-[usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
+* [usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
+* https://github.com/krikit/annie
