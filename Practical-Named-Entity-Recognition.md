@@ -20,7 +20,12 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 # 상황에 따라 만나는 문제들
 이 글에서는 NER개발시 실무에서 고려해야 될 것과 중요하게 생각하는 것이 무엇인지 서술한다.
 
-이해를 돕기 위해 다음과 같은 내용을 가정한다.
+
+무슨 일이든 학습 코퍼스가 있는지 없는지에 따라 난이도가 달라진다. 있으면 그나마 다랭 없으면 어떻게든 구축을 하거나 세세한 조건식을 만들어야 한다. 여기서는 코퍼스가 있을때의 문제들이다.
+코퍼스가 있다고 해도 사용할 문장의 성격이 구어체인지 문어체인디 가지고 있는 학습코퍼스와 같은 문체인지가 중요하다.
+규칙이건 기계학습이건 문맥을 학습하고 규칙을 추출하는 것이기 때문에 구어체 문어체와 같이 상이한 문체에서는 성믕저하가 필연적이다.
+
+이해를 돕기 위해 다음과 같은 내용을 가정한다.( 내가 만난 상황 )
 
 우선 임의의 학습 코퍼스가 존재한다.
 학습 코퍼스의 양은 10만 정도이다.
@@ -28,24 +33,26 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 그런데 내가 사용할려고 하는 것은 대표태그가 아니고 세부 태그이고 50여개 중 20여개를 사용하고자 한다.
 [NER 에트리 태그셋](http://aiopen.etri.re.kr/data/003.%EA%B0%9C%EC%B2%B4%EB%AA%85%EC%9D%B8%EC%8B%9D_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf)
 
-* 첫번째 난관
+* 여러가지 걸림돌들
 
 우리가 만나는 첫번째 난관은 alignment이다.
 alignmnet는 일반적으로 기계번역에 source language와 target langage간에 매핑할때 자주 사용하는 개념인데
 NER을 하게 되도 비슷한 문제를 만나게 된다.
-NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있엇다.
+NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있었다.
 
 예시:
 ```
 오늘 <김어준의 뉴스공장:ETC_PROGRAM>을 들었다.
 ```
-그런데 이후에 다시 설명하겠지만 NER를 하기 위해서는 형태소 분석이 선행된다.
-어절의 경계를 확인하기 위해서도 필요하고 CRF 학습용 [CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) 형식의 데이터를 만들기 위해서도 필요하다.
+그런데 다루기 쉽게 하기 위해 형태소 단위로 정렬(sort 아님)를 한다. 그래서 먼저 형태소 분석을 한다.
+형태소 분석은 어절의 경계를 확인하기 위해서도 필요하고 CRF 학습용 [CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) 형식의 데이터를 만들기 위해서도 필요하다.
 
-NER 코퍼스를 plain text(NE가 태깅되지 않은)로 만들고 형태소 분석을 한다.
+NER 코퍼스를 plain text(NE가 태깅되지 않은)로 만들고 형태소 분석을 한다.( 어절의 포지션을 입력어절 기준으로 계산하기 위해 )
 그러면 형태소 분석된 문자열이 만들어지고
 NER 원본 코퍼스에 alignment하는 작업을 해야 한다.
 어려운 작업은 아니지만 상당히 번거로운 일이다.
+
+* gazette 추출
 이후에 학습 데이터에서 gazette를 추출한다.
 gazette(이하 GA)는 NER의 기분석 사전이라고 생각하면 된다.
 GA는 형태소 단위로 추출한다. 그래서 하나의 형태소에 n개의 레이블이 될 가능성이 생긴다.
@@ -56,6 +63,8 @@ GA는 형태소 단위로 추출한다. 그래서 하나의 형태소에 n개의
 GA예제
 ‘’’
 
+
+* 데이터 변환
 이제 다른 문제를 살펴보겠다. 
 아래와 같은 학습 데이터에 있다고 하자
 
@@ -81,6 +90,8 @@ NER을 여러 번 테스트한 결과 성능은 label의 개수에 반 비례한
 그래서 되도록 학습 데이터는 필요한 label만 남기는 것이 필요하다.
 둘 사이의 trade off는 확인이 필요하다.
 
+
+* 자동 규칙 추출
 학습 데이터가 이미 있다면
 수작업으로 규칙을 뽑지 않고
 자동으로 규칙을 추출할 수도 있다.
@@ -96,7 +107,7 @@ NER을 여러 번 테스트한 결과 성능은 label의 개수에 반 비례한
 5. * <대상> *
    ex. * 문재인 *
    
-
+* 다어절 NE 매칭 방법
 그리고 다어절의 경우는 [Aho Corasick](https://ko.wikipedia.org/wiki/%EC%95%84%ED%98%B8_%EC%BD%94%EB%9D%BC%EC%8B%9D_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)(이하 AC)으로 매칭한다.
 다만 주의할 점은 어절의 경계에 있는지 확인이 필요한다.(어절의 중간에 매칭된 경우는 버림)
 
