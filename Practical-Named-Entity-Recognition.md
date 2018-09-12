@@ -1,4 +1,4 @@
-![NER RESULT](https://github.com/beyondnlp/nlp/blob/master/NER.png)# [NER]
+
 # 문제의 정의
 * https://en.wikipedia.org/wiki/Named-entity_recognition
 ```
