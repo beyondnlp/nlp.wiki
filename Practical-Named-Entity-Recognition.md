@@ -261,3 +261,4 @@ decoder는 개발이 완료된다.
 * https://en.wikipedia.org/wiki/Named-entity_recognition
 * [usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
 * https://github.com/krikit/annie
+* http://aiopen.etri.re.kr/data/003.%EA%B0%9C%EC%B2%B4%EB%AA%85%EC%9D%B8%EC%8B%9D_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf
