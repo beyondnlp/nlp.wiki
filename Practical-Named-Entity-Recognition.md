@@ -1,4 +1,4 @@
-# [NER]
+![NER RESULT](https://github.com/beyondnlp/nlp/blob/master/NER.png)# [NER]
 # 문제의 정의
 * https://en.wikipedia.org/wiki/Named-entity_recognition
 ```
@@ -254,7 +254,8 @@ decoder는 개발이 완료된다.
 간간히 소수점 5째 자리에서 1씩 차이가 나는데 아마도 자릿수 문제로 보인다.
 
 # 결과 화면
-* [NER RESULT](https://github.com/beyondnlp/nlp/blob/master/NER.png)
+* ![NER RESULT](https://github.com/beyondnlp/nlp/blob/master/NER.png)
+
 
 # reference
 * [usage CRFSUITE](https://github.com/beyondnlp/nlp/wiki/usage-CRFSUITE)
