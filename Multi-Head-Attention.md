@@ -11,12 +11,26 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 트랜스포머 구조도를 보면 총 세개의 어텐션이 존재한다. 세개의 어텐션은 인코더 어텐션 다코더 어텐션 인코더 디코더간 어텐션이다.
 
 이번장에서는 먼저 어텐션 구조를 살펴보고 각 어텐션별 입력을 고려하여 이야기를 전개하겠다
-![Attention Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
 
+
+![Attention Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
+위 수식과 아래 그림은 정확하게 동일하다.
+수식을 먼저 설명하면
+QK^t를 곱하여 ROOT dk로 나눈다. 이 값을 softamx를 위해 V를 곱한다.
+그림을 설명하면
+Q와 K를 MatMul( Matrix Multiplcation )을 한후 Scaling한다.
+이후에 Mask(opt) -> 이것에 대해서는 따로 설명
+이 값을 softmax를 거치고
+V와 MatMul를 한다.
+
+수식에 대한 설명과 순서도에 대한 설명이 정확히 동일한 것을 볼수 있다.
+
+
+![Scaled Dot Product Attention](https://github.com/beyondnlp/nlp/blob/master/scaled_dot_product_attention
 
 ![multi head attention V, K, Q ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention2.png)
 
-![Scaled Dot Product Attention](https://github.com/beyondnlp/nlp/blob/master/scaled_dot_product_attention.png)
+.png)
 
 # 왜 멀티 헤드인가
 어텐션을 적용할때 존체 임베딩에 하나의 weight값을 적용한다
@@ -30,3 +44,5 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 
 ![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention1.png)
 
+# reference
+* https://www.tensorflow.org/api_docs/python/tf/matmul
