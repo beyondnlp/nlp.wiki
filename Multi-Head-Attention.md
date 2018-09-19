@@ -12,6 +12,11 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 이번장에서는 먼저 어텐션 구조를 살펴보고 각 어텐션별 입력을 고려하여 이야기를 전개하겠다
 ![Attention Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
 
+
+![multi head attention V, K, Q ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention2.png)
+
+![Scaled Dot Product Attention](https://github.com/beyondnlp/nlp/blob/master/scaled_dot_product_attention.png)
+
 # 왜 멀티 헤드인가
 어텐션을 적용할때 존체 임베딩에 하나의 weight값을 적용한다
 300차원이건 200차원이건 동일하다
@@ -24,6 +29,3 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 
 ![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention1.png)
 
-![multi head attention V, K, Q ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention2.png)
-
-![Scaled Dot Product Attention](https://github.com/beyondnlp/nlp/blob/master/scaled_dot_product_attention.png)
