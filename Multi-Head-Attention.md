@@ -1,14 +1,15 @@
 # 멀티헤드 어텐션은 왜 나왔나
-기존의 sequence labeling은 모두 이전의 상태에 의존적이다
-rnn도 예외가 아니다
+기존의 sequence labeling은 모두 이전의 상태에 의존적이다.
+rnn도 예외가 아니다.
 GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결과를 입력으로 받는다 )때문에 속도 개선의 상한이 존재한다.
 이를 병렬화 할수 있고 병렬화가 가능하면 속도 이득도 얻을 수 있다.
-이런 목적을 얻기 위해 요즘 가징 각광받는 기술중 하나인 어텐션을 사용하여 sequence 정도까지도 계산하는 것을 목표로 개발되었다.
+이런 목적을 얻기 위해 요즘 가징 각광받는 기술중 하나인 어텐션을 사용하여 sequence 정보까지도 계산하는 것을 목표로 개발되었다.
 ![Transformer architecture](https://github.com/beyondnlp/nlp/blob/master/transformer-architecture.png)
 
 # 세개의 어텐션
 
-트랜스포머 구조도를 보면 총 세개의 어텐션이 존재한다
+트랜스포머 구조도를 보면 총 세개의 어텐션이 존재한다. 세개의 어텐션은 인코더 어텐션 다코더 어텐션 인코더 디코더간 어텐션이다.
+
 이번장에서는 먼저 어텐션 구조를 살펴보고 각 어텐션별 입력을 고려하여 이야기를 전개하겠다
 ![Attention Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
 
