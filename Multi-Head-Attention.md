@@ -46,7 +46,7 @@ V와 MatMul를 한다.
 
 ![multi head attention](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention0.png)
 
-![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention1.png)
+![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention_step.png)
 
 # reference
 * https://www.tensorflow.org/api_docs/python/tf/matmul
