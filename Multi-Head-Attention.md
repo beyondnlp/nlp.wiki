@@ -15,15 +15,22 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 
 이번 챕터에서는 먼저 어텐션 구조를 살펴보고 각 어텐션별 입력을 고려하여 이야기를 전개하겠다.
 인코더 어텐션의 입력 세가지는 다음과 같다
-Q : 입력 벡터
-K : 입력 벡터
-V : 입력의 히든 벡터
+Q : input embedding
+K : input embedding
+V : input embedding
 위 세가지를 아래에서 소개하는 수식에 대입하면 된다.
 디코더 어텐션도 입력과 동일하게 출력 벡터가 Q,K이고 히든벡터가 V가 된다
 인코더 디코더 간 어텐션은
-Q : 출력 백터
-K : 입력 백터
-V : 입력 백터 이다
+Q : output embedding
+K : output embedding
+V : output embedding
+```
+
+```
+def attention(Q, K, V):
+        num = np.dot(Q, K.T)
+        denum = np.sqrt(K.shape[0])
+        return np.dot(softmax(num / denum), V)
 ```
 
 ![Attention Formular](https://github.com/beyondnlp/nlp/blob/master/attention_formular.png)
@@ -61,3 +68,5 @@ V와 MatMul를 한다.
 
 # reference
 * https://www.tensorflow.org/api_docs/python/tf/matmul
+* https://einstein.ai/research/weighted-transformer
+* https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/#.W6JjxWgzaM8
