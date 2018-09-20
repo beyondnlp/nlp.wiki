@@ -32,7 +32,7 @@ decoder
 디코더에서 the auto-regressive property를 보장하기 위해 정보가 왼쪽 방향으로 흐르는 것을 막을 필요가 있다.
 불법적인 연결에 해당하는 softmax 입력의 모든 값을 ( - 무한대 )로 마스킹하여 scaled dot-product attention 내부를 구현했다.
 ```
-
+![3개의 어텐션](https://github.com/beyondnlp/nlp/blob/master/thee_ways_of_attention.png)
 ```
 def attention(Q, K, V):
         num = np.dot(Q, K.T)
