@@ -16,13 +16,31 @@ GPU가 아무리 많아도 구조적인 한계( 현재는 이전 상태의 결�
 이번 챕터에서는 먼저 어텐션 구조를 살펴보고 각 어텐션별 입력을 고려하여 이야기를 전개하겠다.
 인코더 어텐션의 입력 세가지는 다음과 같다
 
+encoder-decoder attention layer
+이전 디코더 레이어로부터 쿼리가 들어오고
+인코더의 아웃풋이 key, value로 들어온다.
+이것은 디코더의 모든 포지션이 입력 시퀀스의 모든 포지션에 참여할 수 있다.
+이 방식이 seq2seq 방식의 인코더 디코더 매커니즘을 모방한다.
+
+
+encoder
+인코더는 셀프 어텐션 레이어를 포함한다.
+모든 keys, values, querys의 셀프 어텐션 레이어는 같은 곳에서 유입된다. 이런 경우에서는 인코더의 이전 레이어의 아웃풋이 들어온다.
+
+decoder
+유사하게 디코더의 셀프 어텐션 레이어는 디코더에서 각각의 포지션이 현재 위치까지의 모든 포지션에 참여한다. 
+디코더에서 the auto-regressive property를 보장하기 위해 정보가 왼쪽 방향으로 흐르는 것을 막을 필요가 있다.
+불법적인 연결에 해당하는 softmax 입력의 모든 값을 ( - 무한대 )로 마스킹하여 scaled dot-product attention 내부를 구현했다.
+
+
+
 
 ```
 
 ```
 def attention(Q, K, V):
         num = np.dot(Q, K.T)
-        denum = np.sqrt(K.shape[0])
+        denum = np.sqrt(K.shape[0])   #Dk는 Key의 차원
         return np.dot(softmax(num / denum), V)
 ```
 
@@ -30,7 +48,7 @@ def attention(Q, K, V):
 ```
 위 수식과 아래 그림은 정확하게 동일하다.
 수식을 먼저 설명하면
-QK^t를 곱하여 ROOT dk로 나눈다. 이 값을 softamx를 위해 V를 곱한다.
+QK^t를 곱하여 ROOT dk(Dk는 Key의 차원)로 나눈다. 이 값을 softamx를 위해 V를 곱한다.
 그림을 설명하면
 Q와 K를 MatMul( Matrix Multiplcation )을 한후 Scaling한다.
 이후에 Mask(opt) -> 이것에 대해서는 따로 설명
@@ -38,6 +56,7 @@ Q와 K를 MatMul( Matrix Multiplcation )을 한후 Scaling한다.
 V와 MatMul를 한다.
 (dk는 스케일을 맞추기 위한 값으로 전체를 더한 것을 평균한 것으로 봐도 된다 )
 수식에 대한 설명과 순서도에 대한 설명이 정확히 동일한 것을 볼수 있다.
+* Dk로 나누는 이유는 small gradient를 막기 위한 조치( 일반적으로 attention에는 dot production과 additive attention 두 가지가 있는데 transformer에는 scale이 들어가는 것을 제외하곤 dot production attention과 동일하다 )
 ```
 
 ![Scaled Dot Product Attention](https://github.com/beyondnlp/nlp/blob/master/scaled_dot_product_attention
