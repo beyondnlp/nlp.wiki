@@ -78,3 +78,4 @@ V와 MatMul를 한다.
 * https://www.tensorflow.org/api_docs/python/tf/matmul
 * https://einstein.ai/research/weighted-transformer
 * https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/#.W6JjxWgzaM8
+* https://nlp.stanford.edu/seminar/details/lkaiser.pdf
