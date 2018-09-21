@@ -9,13 +9,13 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 카테고리는 인물, 기관, 지역, 시간 표현, 수량, 통화, 퍼센트 등을 의미한다.
 
 ```
-1. NE는 계속 변한다. 지속적인 update가 중요하다. 
-  - 서비스 상황에서 인식해야 될 NE(영화명, 인명 등 )가 계속 변한다.
-2. 기계학습은 서비스의 요구사항을 맞추는데는 단독으로는 불충분하다. 빠른 대응 손쉬운 튜닝이 어렵다.
-3. 규칙기반 역시 단독으로는 서비스 사용이 어렵다. 규칙기반은 일반적으로 재현율이 문제가 될수 있다.
+1. NE는 계속 변화한다. 그래서 지속적인 update가 중요하다. 
+  - 서비스 상황에서 인식해야 될 NE(영화명, 인명 등 )가 계속 나타났다 사라지기도 한다.
+2. 기계학습은 서비스의 요구사항을 맞추는데는 단독으로는 불충분하다. 빠른 대응 손쉬운 튜닝이 어렵기 때문이다.
+3. 규칙기반 역시 단독으로는 서비스 사용이 어렵다. 규칙기반은 일반적으로 재현율이 문제가 될 수 있다.
   - 재현율에 문제가 생기는 원인 중 하나는 성능 이슈 때문에 짧은 음절은 규칙에서 배제하는 경우가 일반적이다. 
   - 규칙을 자세히 기술하면 커버리지가 좁아지고 그렇지 않으면 정확률에 문제가 발생한다. 규칙은 가급적 정확률이 떨어지지 않는 범위에서 자세한게 좋다.
-4. 프로그램은 서비스에 쉽게 설치해서 사용할수 있어야 하고 경우에 따라 수정이 용이해야 한다.
+4. 프로그램은 서비스에 쉽게 설치해서 사용할 수 있어야 하고 경우에 따라 수정이 용이해야 한다.
 # 그래서 서비스를 염두해 둔다면 ML로 학습을 하더라도 decoder를 직접 개발하고 속도 튜닝도 병행한다. 가능하다면(optional)
 ```
 
@@ -36,16 +36,16 @@ Named-entity recognition (NER) (also known as entity identification, entity chun
 * 여러가지 걸림돌들
 
 우리가 만나는 첫번째 난관은 alignment이다.
-alignmnet는 일반적으로 기계번역에 source language와 target langage간에 매핑할때 자주 사용하는 개념인데
+alignmnet는 일반적으로 기계번역에 source language와 target langage간에 매핑할 때 자주 사용하는 개념인데
 NER을 하게 되도 비슷한 문제를 만나게 된다.
-NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있었다.
+NER 코퍼스는 <>로 둘어쌓인 형태의 Entity가 포함된 Plain txt형식으로 돼 있다.
 
 예시:
 ```
 오늘 <김어준의 뉴스공장:ETC_PROGRAM>을 들었다.
 ```
-그런데 다루기 쉽게 하기 위해 형태소 단위로 정렬(sort 아님)를 한다. 그래서 먼저 형태소 분석을 한다.
-형태소 분석은 어절의 경계를 확인하기 위해서도 필요하고 CRF 학습용 [CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) 형식의 데이터를 만들기 위해서도 필요하다.
+그런데 다루기 쉽게 하기 위해 형태소 단위로 정렬(sort 아님)을 한다. 
+형태소 분석은 어절의 경계를 확인하기 위해서도 필요하고 CRF 학습용 [CONLL](https://github.com/Franck-Dernoncourt/NeuroNER/blob/master/data/conll2003/en/test.txt) Format 형식의 데이터를 만들기 위해서도 필요하다.
 
 NER 코퍼스를 plain text(NE가 태깅되지 않은)로 만들고 형태소 분석을 한다.( 어절의 포지션을 입력어절 기준으로 계산하기 위해 )
 그러면 형태소 분석된 문자열이 만들어지고
