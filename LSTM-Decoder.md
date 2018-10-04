@@ -1,15 +1,12 @@
 ![LSTM](https://github.com/beyondnlp/nlp/blob/master/LSTM.png)
 
 
-
-
-
 ![it*gt ](https://github.com/beyondnlp/nlp/blob/master/it*gt.png)
 
 ![ht](https://github.com/beyondnlp/nlp/blob/master/ht.png)
 
 ![ft*ct](https://github.com/beyondnlp/nlp/blob/master/ft*ct.png)
-
+```
     MatrixXd FWinputEmbedding = Map< MatrixXd >( arrEmbedVecFW, m_vecHiddenSize[0], vecWordIdx.size() );
     MatrixXd BWinputEmbedding = Map< MatrixXd >( arrEmbedVecBW, m_vecHiddenSize[0], vecWordIdx.size() );
     for( int lvl = 1; lvl < m_vecHiddenSize.size(); lvl++ ){
@@ -52,3 +49,4 @@
         FWinputEmbedding.noalias() = FWout.block( 0, 1, m_vecHiddenSize[lvl], vecWordIdx.size() );
         BWinputEmbedding.noalias() = BWout.block( 0, 1, m_vecHiddenSize[lvl], vecWordIdx.size() );
     }
+```
