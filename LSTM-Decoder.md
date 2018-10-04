@@ -1,4 +1,4 @@
-![LSTM ](https://github.com/beyondnlp/nlp/blob/master/LSTM.png)
+![LSTM](https://github.com/beyondnlp/nlp/blob/master/LSTM.png)
 
 ![inputWeight](https://github.com/beyondnlp/nlp/blob/master/inputWeight.png)
 
