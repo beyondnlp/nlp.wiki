@@ -7,7 +7,7 @@
         MatrixXd FWout = MatrixXd::Zero( m_vecHiddenSize[ lvl ], vecWordIdx.size() + 1 );
         MatrixXd BWout = MatrixXd::Zero( m_vecHiddenSize[ lvl ], vecWordIdx.size() + 1 );
 ```
-        ![inputWeight](https://github.com/beyondnlp/nlp/blob/master/inputWeight.png)
+![inputWeight](https://github.com/beyondnlp/nlp/blob/master/inputWeight.png)
 ```
         MatrixXd FWinputW = m_arrFwLSTMParams[lvl-1].matrixW.transpose() * FWinputEmbedding;
         MatrixXd BWinputW = m_arrBwLSTMParams[lvl-1].matrixW.transpose() * BWinputEmbedding;
@@ -15,7 +15,7 @@
         for( int i = 0; i < vecWordIdx.size() ; i++ ){
 ```
 
-            ![hiddenWeight](https://github.com/beyondnlp/nlp/blob/master/hiddenWeight.png)
+![hiddenWeight](https://github.com/beyondnlp/nlp/blob/master/hiddenWeight.png)
 ```
             MatrixXd FWhiddenW = m_arrFwLSTMParams[lvl-1].matrixU.transpose() * FWout.block( 0/*[*i, j]*/, i/*[i, *j]*/, m_vecHiddenSize[ lvl ]/*row size*/, 1/*block size*/ );
 
