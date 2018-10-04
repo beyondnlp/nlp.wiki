@@ -1,4 +1,4 @@
-
+```
     MatrixXd FWinputEmbedding = Map< MatrixXd >( arrEmbedVecFW, m_vecHiddenSize[0], vecWordIdx.size() );
     MatrixXd BWinputEmbedding = Map< MatrixXd >( arrEmbedVecBW, m_vecHiddenSize[0], vecWordIdx.size() );
     for( int lvl = 1; lvl < m_vecHiddenSize.size(); lvl++ ){
@@ -6,13 +6,17 @@
         MatrixXd BWcontext = MatrixXd::Zero( m_vecHiddenSize[ lvl ], 1 );
         MatrixXd FWout = MatrixXd::Zero( m_vecHiddenSize[ lvl ], vecWordIdx.size() + 1 );
         MatrixXd BWout = MatrixXd::Zero( m_vecHiddenSize[ lvl ], vecWordIdx.size() + 1 );
-
+```
         ![inputWeight](https://github.com/beyondnlp/nlp/blob/master/inputWeight.png)
+```
         MatrixXd FWinputW = m_arrFwLSTMParams[lvl-1].matrixW.transpose() * FWinputEmbedding;
         MatrixXd BWinputW = m_arrBwLSTMParams[lvl-1].matrixW.transpose() * BWinputEmbedding;
         // Run actual LSTM Cells.
         for( int i = 0; i < vecWordIdx.size() ; i++ ){
+```
+
             ![hiddenWeight](https://github.com/beyondnlp/nlp/blob/master/hiddenWeight.png)
+```
             MatrixXd FWhiddenW = m_arrFwLSTMParams[lvl-1].matrixU.transpose() * FWout.block( 0/*[*i, j]*/, i/*[i, *j]*/, m_vecHiddenSize[ lvl ]/*row size*/, 1/*block size*/ );
 
             FWhiddenW.noalias() += FWinputW.block( 0, i, m_vecHiddenSize[lvl] * 4, 1 ) + m_arrFwLSTMParams[lvl-1].matrixB;
