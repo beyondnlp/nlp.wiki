@@ -1,4 +1,4 @@
-![LSTM ](https://medium.com/deep-math-machine-learning-ai/chapter-10-1-deepnlp-lstm-long-short-term-memory-networks-with-math-21477f8e4235)
+https://medium.com/deep-math-machine-learning-ai/chapter-10-1-deepnlp-lstm-long-short-term-memory-networks-with-math-21477f8e4235
 
 ![LSTM equation](https://github.com/beyondnlp/nlp/blob/master/LSTM.png)
 
