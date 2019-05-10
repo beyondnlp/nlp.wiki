@@ -3,10 +3,10 @@
   * cell을 선언하고 선언된 셀을 입력으로 dynamic_rnn에서 필요한 만큼 루프를 돌아 outputs과 state를 리턴해준다.
   * ( 주의 :  리턴값 outputs은 복수이고 state는 단수이다.)
   '''
-       self.enc_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
-       self.dec_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size )
-       self.enc_outputs, self.enc_state = tf.nn.dynamic_rnn( self.enc_cell, self.enc_embed, sequence_length=self.seq_length, dtype=tf.float32 )
-       self.dec_outputㄴ, self.dec_state = tf.nn.dynamic_rnn( self.dec_cell, self.dec_embed,initial_state=self.enc_state, dtype=tf.float32 )
+>        self.enc_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
+>        self.dec_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size )
+>        self.enc_outputs, self.enc_state = tf.nn.dynamic_rnn( self.enc_cell, self.enc_embed, sequence_length=self.seq_length, dtype=tf.float32 )
+>        self.dec_outputㄴ, self.dec_state = tf.nn.dynamic_rnn( self.dec_cell, self.dec_embed,initial_state=self.enc_state, dtype=tf.float32 )
    '''
    * 
 
