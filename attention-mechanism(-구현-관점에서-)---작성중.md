@@ -20,11 +20,11 @@
 >         'losses'       : losses,
 
 >     feed_dict={
->         seq2seq.enc_input : inputs_batch,
->         seq2seq.dec_input : output_batch,
->         seq2seq.targets   : target_batch,
->         seq2seq.seq_length: train_sequence_length,
->         seq2seq.n_batch_size: batch_size,
+>         enc_input : inputs_batch,
+>         dec_input : output_batch,
+>         targets   : target_batch,
+>         seq_length: train_sequence_length,
+>         n_batch_size: batch_size,
 >     }
 >     rets = sess.run( feed_opt, feed_dict=feed_dict )
 >     for key in rets:
