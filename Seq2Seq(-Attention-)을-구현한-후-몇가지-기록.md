@@ -1,11 +1,12 @@
 ### 가상 태그의 설정
+ * PAD는 항상 0을 부여해야 한다.
  * SOS( Start of Sequence ), EOS( End of Sequence ), PAD( Padding )
 ```   
 PAD = '<PAD>' # 0
 SOS = '<SOS>' # 1
 EOS = '<EOS>' # 2
 UNK = '<UNK>' # 3
-``` * PAD는 항상 0을 부여해야 한다.
+```
 
 ### LSTM기반 Encoder Decoder를 구현
 * Encoder
