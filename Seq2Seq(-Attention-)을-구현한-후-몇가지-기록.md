@@ -23,13 +23,14 @@ self.t_loss =  tf.boolean_mask( self.losses, self.mask )
 self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 
 ```
+----
 # 32 = y_sequence_length
 # 21 = max_dec_sequence_len 
 * self.mask = tf.sequence_mask( self.y_seq_len, n_dec_size );
 * mask (32, 21)
     * mask[0] [ True,  True,  True,  True,  True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False],
     * mask[1] [ True,  True,  True,  True,  True, False, False, False, False, False, False, False, False, False, False, False, False, False,  False, False, False],
-
+----
 * self.losses = tf.nn.sparse_softmax_cross_entropy_with_logits( logits=self.logits, labels=self.targets )
 * losses (32, 21)
     * losses[0] [6.8173747, 7.4007316, 6.988785 , 6.3120685, 6.917534 , 6.7973247,
@@ -40,7 +41,7 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
         7.415036 , 6.9975333, 7.2876287, 7.229257 , 6.7298517, 6.8102727,
         7.026598 , 6.909583 , 6.7665877, 6.881338 , 6.890062 , 6.583917 ,
         6.9843636, 7.0610375, 6.8578653],
-
+----
 * self.t_loss =  tf.boolean_mask( self.losses, self.mask )
 * t_loss = (159,)
     * [6.8173747, 7.4007316, 6.988785 , 6.3120685, 6.917534 , 7.169547 ,
@@ -70,6 +71,7 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
        6.8310046, 7.072658 , 6.789998 , 6.4119987, 7.0176735, 7.264865 ,
        7.104518 , 7.20335  , 6.7106094, 7.034429 , 6.8653703, 6.7118626,
        7.238209 , 7.2865467, 7.353095 ])
+----
 
 * self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * loss = ('loss : ', 6.9543366)
