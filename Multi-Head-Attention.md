@@ -44,14 +44,14 @@ def attention(Q, K, V):
 ```
 위 수식과 아래 그림은 정확하게 동일하다.
 수식을 먼저 설명하면
-QK^t를 곱하여 ROOT dk(Dk는 Key의 차원)로 나눈다. 이 값을 softamx를 위해 V를 곱한다.
+QK^t를 곱하여 ROOT dk(Dk는 Key의 차원)로 나눈다. 이 값을 softamx를 취해 나온 값에 V를 곱한다.
 그림을 설명하면
-Q와 K를 MatMul( Matrix Multiplcation )을 한후 Scaling한다.
+Q와 K를 MatMul( Matrix Multiplcation )을 한 후 Scaling한다.
 이후에 Mask(opt) -> 이것에 대해서는 따로 설명
 이 값을 softmax를 거치고
 V와 MatMul를 한다.
 (dk는 스케일을 맞추기 위한 값으로 전체를 더한 것을 평균한 것으로 봐도 된다 )
-수식에 대한 설명과 순서도에 대한 설명이 정확히 동일한 것을 볼수 있다.
+수식에 대한 설명과 순서도에 대한 설명이 정확히 동일한 것을 볼 수 있다.
 * Dk로 나누는 이유는 small gradient를 막기 위한 조치( 일반적으로 attention에는 dot production과 additive attention 두 가지가 있는데 transformer에는 scale이 들어가는 것을 제외하곤 dot production attention과 동일하다 )
 ```
 
@@ -63,9 +63,9 @@ V와 MatMul를 한다.
 
 # 왜 멀티 헤드인가
 ```
-어텐션을 적용할때 존체 임베딩에 하나의 weight값을 적용한다
+어텐션이 처음 나왔을때 어텐션은 전체 임베딩에 하나의 weight값을 적용하였다.
 300차원이건 200차원이건 동일하다
-그런데 이 컬럼벡터를 몇개의 조각으로 어텐션을 적용하면 좀더 효과적이지 않을까 이것이 멀티헤드 어텐션의 도입점이다
+그런데 이 컬럼벡터를 몇개의 조각으로 어텐션을 적용하면 좀 더 효과적이지 않을까 이것이 멀티헤드 어텐션의 도입점이다
 ```
 
 
