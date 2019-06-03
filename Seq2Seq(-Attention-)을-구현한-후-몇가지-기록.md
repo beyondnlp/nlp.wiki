@@ -24,8 +24,8 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 
 ```
 ----
-# 32 = y_sequence_length
-# 21 = max_dec_sequence_len 
+### 32 = y_sequence_length
+### 21 = max_dec_sequence_len 
 * self.mask = tf.sequence_mask( self.y_seq_len, n_dec_size );
 * mask (32, 21)
     * mask[0] [ True,  True,  True,  True,  True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False],
