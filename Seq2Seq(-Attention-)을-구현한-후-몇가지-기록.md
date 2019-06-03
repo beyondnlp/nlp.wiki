@@ -5,6 +5,9 @@
 self.enc_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
 self.enc_outputs, self.enc_states = tf.nn.dynamic_rnn( self.enc_cell, self.enc_embed, sequence_length=self.seq_length, dtype=tf.float32, time_major=False )
 ```
+* time_major=True
+    * False이면  (batch, sequence_len, hidden)으로 output이 출력되지만 
+    * True이면   (sequence_len, batch, hidden)으로 output이 출력된다.
 
 * Decoder
 ```
@@ -75,3 +78,6 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 
 * self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * loss = ('loss : ', 6.9543366)
+
+## boolean_mask를 사용하면 padding으로 추가된 값을 loss계산시에 제외할수 있다.
+
