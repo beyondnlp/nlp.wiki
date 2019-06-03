@@ -93,3 +93,19 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * 학습시에는 다음에 들어갈 단어를 이미 알고 있기 때문에 이 값을 넣어서 학습을 진행할수 있다. 이를 티쳐 포싱이라고 한다.
 * 아래 그림 참고
 ![teacher forcing](https://github.com/beyondnlp/nlp/blob/master/teacher_forcing.png)
+* teacher forcing의 단점 : training code와 inference 코드 두 가지를 작성해야 한다.
+
+## bahdanau_attention
+```
+    def bahdanau_attention( self, enc_state, enc_outputs ):
+        query = enc_state.h             # ( 2,     batch, hidden )
+        value = enc_outputs             # ( batch, seq,   hidden )
+        query_exp = tf.expand_dims(query, 1) # ( 2,     1,     hidden )
+        self.value_weight = tf.layers.dense(value,     self.n_hidden_size, activation=None, reuse=tf.AUTO_REUSE, name='value_weight')
+        self.query_weight = tf.layers.dense(query_exp, self.n_hidden_size, activation=None, reuse=tf.AUTO_REUSE, name='query_weight')
+        activation = tf.nn.tanh(self.value_weight + self.query_weight)
+        attention_score = tf.layers.dense(activation, 1, reuse=tf.AUTO_REUSE, name='attention_score')
+        attention_weight= tf.nn.softmax( attention_score )
+        self.context = tf.reduce_sum( attention_weight * value, axis=1, name='attention_context' ) # context = [batch, hidden]
+        return self.context;
+```
