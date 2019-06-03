@@ -126,7 +126,14 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
  * 호출 파라미터는 loop_vars에 리스트 형식으로
  * body함수는 출력이 다음 스탭의 입력으로 사용하기 때문에 입력과 동일한 형태의 변수가 리턴되어야 한다.
 
+## 변수의 공유
+ * 학습시에 사용한 weight를 inference시에 사용하기 위해서는
+ * reuse=tf.AUTO_REUSE를 설정해햐 하고
+ * 동일한 name을 사용해야 한다. 
+ *  self.logits = tf.layers.dense( self.dec_outputs, self.n_class, activation=None, reuse=tf.AUTO_REUSE, name='output_dense')
+
 
 # seq2seq model
  * https://github.com/beyondnlp/SEQ2SEQ/blob/master/seq2seq.py
 
+ 
