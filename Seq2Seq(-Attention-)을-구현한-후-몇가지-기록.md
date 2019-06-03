@@ -111,3 +111,22 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
         self.context = tf.reduce_sum( attention_weight * value, axis=1, name='attention_context' ) # context = [batch, hidden]
         return self.context;
 ```
+
+## seq2seq에서의 shape 변형
+* 작업을 하다보면 batch, seqlen순서를 seqlen, batch 순으로 바꾸거나 그 반대로 shape을 바꾸는 경우가 종종있다.
+*  self.dec_embed = tf.transpose( self.dec_embed, [1, 0, 2] ); 
+
+## gather_nd 사용법
+* idx 번째 column을 가져오는 방법 
+* i_dec_embed = tf.gather_nd(self.t_dec_embed, [[idx]])
+
+## tf.while_loop 사용법
+ * while_loop에서 사용하는 cond와 body는 두개의 입력 파라미터가 동일한다.
+ * 그래서 cond에서만 사용한다고 하더라도 body에도 호출시 기술해야 한다.
+ * 호출 파라미터는 loop_vars에 리스트 형식으로
+ * body함수는 출력이 다음 스탭의 입력으로 사용하기 때문에 입력과 동일한 형태의 변수가 리턴되어야 한다.
+
+
+# seq2seq model
+ * https://github.com/beyondnlp/SEQ2SEQ/blob/master/seq2seq.py
+
