@@ -1,4 +1,4 @@
-# Tensorflow로 LSTM기반 Encoder Decoder를 구현하는 것은 가장 핵심이 4줄 정도이다.
+### # Tensorflow로 LSTM기반 Encoder Decoder를 구현하는 것은 가장 핵심이 4줄 정도이다.
 
 * Encoder
 ```
@@ -12,7 +12,7 @@ self.dec_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
 self.dec_outputs, self.dec_states = tf.nn.dynamic_rnn( self.dec_cell, self.dec_embed, initial_state=self.enc_states, dtype=tf.float32 )
 ```
 
-# * 정확률 계산을 좀더 정밀하게
+### # * 정확률 계산을 좀더 정밀하게
      * sparse_soft_corss_entorpy_with_logits의 값으로 직접 loss를 구하는 것보다
      * sequence_mask를 사용하여 lost(cost)계산을 좀더 정교하게 할수 있다.ㅣ
      * sequence_mask( parm1, param2 )는 주어진 param1, param2 
@@ -25,9 +25,12 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 ```
 # 32 = y_sequence_length
 # 21 = max_dec_sequence_len 
+* self.mask = tf.sequence_mask( self.y_seq_len, n_dec_size );
 * mask (32, 21)
     * mask[0] [ True,  True,  True,  True,  True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False],
     * mask[1] [ True,  True,  True,  True,  True, False, False, False, False, False, False, False, False, False, False, False, False, False,  False, False, False],
+
+* self.losses = tf.nn.sparse_softmax_cross_entropy_with_logits( logits=self.logits, labels=self.targets )
 * losses (32, 21)
     * losses[0] [6.8173747, 7.4007316, 6.988785 , 6.3120685, 6.917534 , 6.7973247,
         6.84659  , 6.600436 , 6.8238516, 6.9839787, 6.6751084, 6.7640924,
@@ -38,7 +41,7 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
         7.026598 , 6.909583 , 6.7665877, 6.881338 , 6.890062 , 6.583917 ,
         6.9843636, 7.0610375, 6.8578653],
 
-
+* self.t_loss =  tf.boolean_mask( self.losses, self.mask )
 * t_loss = (159,)
     * [6.8173747, 7.4007316, 6.988785 , 6.3120685, 6.917534 , 7.169547 ,
        6.755968 , 7.0384545, 6.77727  , 6.6281867, 7.213619 , 6.923578 ,
@@ -67,4 +70,6 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
        6.8310046, 7.072658 , 6.789998 , 6.4119987, 7.0176735, 7.264865 ,
        7.104518 , 7.20335  , 6.7106094, 7.034429 , 6.8653703, 6.7118626,
        7.238209 , 7.2865467, 7.353095 ])
+
+* self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * loss = ('loss : ', 6.9543366)
