@@ -96,6 +96,8 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * teacher forcing의 단점 : training code와 inference 코드 두 가지를 작성해야 한다.
 
 ## bahdanau_attention
+* encoder dynamic_rnn의 출력값 enc_outputs와
+* decoder의 각 스텝별 dynamic_rnn의 출력값 enc_state간의 유사도를 계산다.
 ```
     def bahdanau_attention( self, enc_state, enc_outputs ):
         query = enc_state.h             # ( 2,     batch, hidden )
