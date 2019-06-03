@@ -1,5 +1,14 @@
-### # Tensorflow로 LSTM기반 Encoder Decoder를 구현하는 것은 가장 핵심이 4줄 정도이다.
+### 가상 태그의 설정
+ * SOS( Start of Sequence ), EOS( End of Sequence ), PAD( Padding )
+ * '''
+PAD = '<PAD>' # 0
+SOS = '<SOS>' # 1
+EOS = '<EOS>' # 2
+UNK = '<UNK>' # 3
+   '''
+ * PAD는 항상 0을 부여해야 한다.
 
+### LSTM기반 Encoder Decoder를 구현
 * Encoder
 ```
 self.enc_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
@@ -17,7 +26,7 @@ self.dec_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
 self.dec_outputs, self.dec_states = tf.nn.dynamic_rnn( self.dec_cell, self.dec_embed, initial_state=self.enc_states, dtype=tf.float32 )
 ```
 
-### # * 정확률 계산을 좀더 정밀하게
+### 정확률 계산을 좀더 정밀하게
      * sparse_soft_corss_entorpy_with_logits의 값으로 직접 loss를 구하는 것보다
      * sequence_mask를 사용하여 lost(cost)계산을 좀더 정교하게 할수 있다.ㅣ
      * sequence_mask( parm1, param2 )는 주어진 param1, param2 
