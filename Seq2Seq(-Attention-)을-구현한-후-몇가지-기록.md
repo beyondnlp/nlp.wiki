@@ -10,6 +10,8 @@ self.enc_outputs, self.enc_states = tf.nn.dynamic_rnn( self.enc_cell, self.enc_e
     * True이면   (sequence_len, batch, hidden)으로 output이 출력된다.
 
 * Decoder
+    * encoder의 마지막 state를 decoder의 initial_state에 넣는다.
+    * initial_state=self.enc_states
 ```
 self.dec_cell = tf.nn.rnn_cell.BasicLSTMCell(self.n_hidden_size)
 self.dec_outputs, self.dec_states = tf.nn.dynamic_rnn( self.dec_cell, self.dec_embed, initial_state=self.enc_states, dtype=tf.float32 )
