@@ -1,6 +1,6 @@
 ### 가상 태그의 설정
  * SOS( Start of Sequence ), EOS( End of Sequence ), PAD( Padding )
- * '''
+ '''
 PAD = '<PAD>' # 0
 SOS = '<SOS>' # 1
 EOS = '<EOS>' # 2
