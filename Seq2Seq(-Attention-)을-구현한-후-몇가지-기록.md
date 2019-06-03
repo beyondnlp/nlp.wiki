@@ -27,6 +27,7 @@ self.dec_outputs, self.dec_states = tf.nn.dynamic_rnn( self.dec_cell, self.dec_e
 ```
 
 ### 정확률 계산을 좀더 정밀하게
+* boolean_mask를 사용하면 padding으로 추가된 값을 loss계산시에 제외할수 있다.
 ```
 self.mask = tf.sequence_mask( self.y_seq_len, n_dec_size );
 self.losses = tf.nn.sparse_softmax_cross_entropy_with_logits( logits=self.logits, labels=self.targets )
@@ -87,5 +88,8 @@ self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * self.loss = tf.reduce_mean( tf.boolean_mask( self.losses, self.mask )  )
 * loss = ('loss : ', 6.9543366)
 
-## boolean_mask를 사용하면 padding으로 추가된 값을 loss계산시에 제외할수 있다.
-
+### teacher forcing
+* Decoder에서 각 스텝별로 출력되는 값을 argmax를 취해 다음 스텝의 입력으로 사용해야 하지만
+* 학습시에는 다음에 들어갈 단어를 이미 알고 있기 때문에 이 값을 넣어서 학습을 진행할수 있다. 이를 티쳐 포싱이라고 한다.
+* 아래 그림 참고
+![teacher forcing](https://github.com/beyondnlp/nlp/blob/master/teacher_forcing.png)
