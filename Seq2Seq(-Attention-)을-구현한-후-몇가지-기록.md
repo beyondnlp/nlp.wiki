@@ -27,9 +27,6 @@ self.dec_outputs, self.dec_states = tf.nn.dynamic_rnn( self.dec_cell, self.dec_e
 ```
 
 ### 정확률 계산을 좀더 정밀하게
-     * sparse_soft_corss_entorpy_with_logits의 값으로 직접 loss를 구하는 것보다
-     * sequence_mask를 사용하여 lost(cost)계산을 좀더 정교하게 할수 있다.ㅣ
-     * sequence_mask( parm1, param2 )는 주어진 param1, param2 
 ```
 self.mask = tf.sequence_mask( self.y_seq_len, n_dec_size );
 self.losses = tf.nn.sparse_softmax_cross_entropy_with_logits( logits=self.logits, labels=self.targets )
