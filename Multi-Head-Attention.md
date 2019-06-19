@@ -25,12 +25,15 @@ encoder-decoder attention layer
 
 encoder
 인코더는 셀프 어텐션 레이어를 포함한다.
-모든 keys, values, querys의 셀프 어텐션 레이어는 같은 곳에서 유입된다. 이런 경우에서는 인코더의 이전 레이어의 아웃풋이 들어온다.
+모든 keys, values, querys의 셀프 어텐션 레이어는 같은 변수 값이 유입된다.
+입력들간의 상관관계를 적용하여 그 가중치를 다시 입력에 적용한다.
+
 
 decoder
-유사하게 디코더의 셀프 어텐션 레이어는 디코더에서 각각의 포지션이 현재 위치까지의 모든 포지션에 참여한다. 
+encoder와 유사하게 디코더의 셀프 어텐션 레이어는 디코더에서 각각의 포지션이 현재 위치까지의 모든 포지션에 참여한다.
+( 인코더는 입력이 정해진 상태이기 때문에 모든 범위에 대해 어텐션을 확인할수 있지만 디코더는 현재 위치에서 앞에 있는 것에 대해서만 어텐션을 계산할수 있다. ) 
 디코더에서 the auto-regressive property를 보장하기 위해 정보가 왼쪽 방향으로 흐르는 것을 막을 필요가 있다.
-불법적인 연결에 해당하는 softmax 입력의 모든 값을 ( - 무한대 )로 마스킹하여 scaled dot-product attention 내부를 구현했다.
+계산의 편의( softmax에 0이 입력되는 것을 막기 위해 ) 현재 위치의 다음 위치에 해당되는 곳에는 softmax 입력의 모든 값을 ( - 무한대 )로 마스킹하여 scaled dot-product attention 내부를 구현했다.
 ```
 ![3개의 어텐션](https://github.com/beyondnlp/nlp/blob/master/thee_ways_of_attention.png)
 ```
