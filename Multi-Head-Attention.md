@@ -77,6 +77,8 @@ V와 MatMul를 한다.
 
 ![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention_step.png)
 
+![mha](https://github.com/beyondnlp/nlp/blob/master/mha.jpg)
+
 # reference
 * https://www.tensorflow.org/api_docs/python/tf/matmul
 * https://einstein.ai/research/weighted-transformer
