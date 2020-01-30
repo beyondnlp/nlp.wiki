@@ -77,6 +77,8 @@ V와 MatMul를 한다.
 
 ![multi head attention step ](https://github.com/beyondnlp/nlp/blob/master/multi_head_attention_step.png)
 
+* self attention의 경우 Q,K,V가 모두 동일하게 입력 임베딩을 사용한다.
+* 아래 이미지는 그중 하나(Q)를 기본으로 하고 마지막 내적만 Q*K로 가정한다. 
 ![mha](https://github.com/beyondnlp/nlp/blob/master/mha.jpg)
 
 # reference
