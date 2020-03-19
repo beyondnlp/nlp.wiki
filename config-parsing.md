@@ -43,4 +43,3 @@ config = Config.load('config.json')
 ```
 optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
 ```
-```
