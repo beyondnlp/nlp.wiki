@@ -56,6 +56,7 @@ class MovieDataSet(torch.utils.data.Dataset):
 ```
 
 * _getitem__ : slice연산을 지원하기 위한 함수
+* "[" "]"를 구현
 ```
     def __getitem__(self, item):
         label = torch.tensor( self.labels[item]    )
