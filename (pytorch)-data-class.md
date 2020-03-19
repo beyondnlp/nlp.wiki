@@ -4,9 +4,14 @@
   * getitem은 slice연산을 지원하기 위한 용도이다.
 
 
-<pre>
-<code>  
+* Dataset class 상속
+```
 class MovieDataSet(torch.utils.data.Dataset):
+```
+
+* vocab : 키워드를 저장할 dict 변수
+* infile : 학습,테스트에 사용할 파일명
+```
     def __init__(self, vocab, infile):
         self.vocab = vocab
         self.labels = []
@@ -27,24 +32,26 @@ class MovieDataSet(torch.utils.data.Dataset):
 
                 self.sentences.append( ids )
                 self.labels.append( label  )
+```
 
-
+* __len__ : 전체 건수를 가져오기 위한 함수
+```
     def __len__(self):
         assert len(self.labels) == len(self.sentences)
         return len(self.labels)
+```
 
+* _getitem__ : slice연산을 지원하기 위한 함수
+```
     def __getitem__(self, item):
         label = torch.tensor( self.labels[item]    )
         sent  = torch.tensor( self.sentences[item] )
-        bos   = torch.tensor( [self.vocab.piece_to_id( "[BOS]" )]  )
-        return ( label, sent, bos )
+        return ( label, sent )
+```
 
-</code>
-</pre>
+ * batch 단위로 데이터를 꺼내오기 위한 함수
 
-
-<pre>
-<code>
+```
 def movie_collate_fn(inputs):
     labels, enc_inputs, dec_inputs = list(zip(*inputs))
 
@@ -57,32 +64,28 @@ def movie_collate_fn(inputs):
         dec_inputs,
     ]
     return batch
-</code>
-</pre>
-
+```
 
  * 개체선언
 
-<pre>
-<code>
+```
 train_dataset = MovieDataSet( vocab, train_file )
 test_dataset  = MovieDataSet( vocab, test_file )
+```
 
  * Dataloader에 결합
-train_loader  = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True, 
-collate_fn=movie_collate_fn)
-test_loader   = torch.utils.data.DataLoader(test_dataset, batch_size=batch_size, shuffle=False, collate_fn=movie_collate_fn)
-</code>
-</pre>
+```
+train_loader  = \
+torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True, collate_fn=movie_collate_fn)
+
+test_loader   = \
+torch.utils.data.DataLoader(test_dataset, batch_size=batch_size, shuffle=False, collate_fn=movie_collate_fn)
+```
 
 * 사용 ( train_loader )
-<pre>
-<code>
+```
 def train_epoch(config, epoch, model, criterion, optimizer, train_loader):
-    losses = []
-    model.train()
 
     for i, value in enumerate(train_loader):
 
-</code>
-</pre>
+```
