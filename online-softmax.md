@@ -5,7 +5,7 @@ softmax는 모든 숫자를 확률 벡터로 변환하기 위해 사용됩니다
 입력 벡터를 모두 지수로 계산을 합니다.
 그런 다음 전체합으로 각 벡터를 나누는 것으로 값을 계산할수 있습니다.
 
-₩₩₩
+```
 def EXP( b ):
     alpha=2.7182818284590452353602874713526624977 # =e^1
     return alpha ** b
@@ -20,7 +20,7 @@ def softmax_normal(x):
     y=[]
     for es in exp_x: y.append(es/sum_exp_x)
     return y
-₩₩₩
+```
 
 softmax_normal()함수는 가장 기본이 되는 구현방법입니다.
 
@@ -29,7 +29,7 @@ softmax_normal()함수는 가장 기본이 되는 구현방법입니다.
 
 분모가 되는 sum_exp_x에 1e-10와 같은 작은 값을 더하고 overflow를 막기 위해 벡터중 가장큰 값을 나누게 됩니다. 
 
-₩₩₩
+```
 def softmax_max(x):
 
     max_one = -math.inf
@@ -48,13 +48,13 @@ def softmax_max(x):
     for es in exp_x: y.append(es/sum_exp_x)
     return y
 
-₩₩₩
+```
 
 
 위에 설명한 softmax_max의 경우 max value를 찾기 위해 벡터를 한번 순회하게 되는데
 계산 속도를 빠르게 하기 위해
 아래와 같이 for loop를 하나 제거한 버전이 flash attention과 같은 속도 최적화에 사용이 됩니다.
-₩₩₩
+```
 def softmax_online(x):
     N = len(x)
 
@@ -76,4 +76,4 @@ def softmax_online(x):
     for i in range(N): y[i] = EXP( x[i] - old_max ) / exp_sum_x;
 
     return y
-₩₩₩
+```
