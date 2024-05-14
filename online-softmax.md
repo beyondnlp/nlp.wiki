@@ -7,10 +7,8 @@ softmax는 각 위치 값을 더했을때 1이 되는 확률 값입니다.
 
 '''
 def EXP( b ):
-
     alpha=2.7182818284590452353602874713526624977 # =e^1
     return alpha ** b
-
 
 def softmax_normal(x):
     exp_x=[]
@@ -22,8 +20,10 @@ def softmax_normal(x):
     y=[]
     for es in exp_x: y.append(es/sum_exp_x)
     return y
-
 '''
+
+
+
 
 '''
 def softmax_max(x):
