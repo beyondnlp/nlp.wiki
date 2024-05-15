@@ -107,4 +107,4 @@ def softmax_online(x):
 ```
 - old_max - new_max는 0이상의 값을 가진다.( new_max는 old_max보다 항상 크기 때문에 )
 - 즉 a는 exp(0이상의값)=1 이상의 값이 된다.
-- a가 이이면 이전 값에 b의 값만 exp_sum_x에 더해지는 상황
+- a가 1이면 이전 값에 b의 값만 exp_sum_x에 더해지는 상황
