@@ -2,7 +2,7 @@
 ![image](https://github.com/beyondnlp/nlp/assets/8263078/ec379f1c-d1ab-4aae-bacc-b9b9ac56cfe7)
 https://github.com/karpathy/llama2.c/blob/b3c4b6c3c4bbff42e5211293280307019368ccb5/run.c#L197
 
-위 코드는 karpathy가 만든 llama2.c 코드 중 softmax를 구현한 부분이다.
+위 코드는 karpathy가 만든 llama2.c 코드 중 softmax를 구현부입니다.
 ```
 void softmax(float* x, int size) {
     // find max value (for numerical stability)
@@ -49,12 +49,13 @@ def softmax_normal(x):
     return y
 ```
 
-softmax_normal()함수는 가장 기본이 되는 구현방법입니다.
+softmax_normal()함수는 가장 기본이 되는 구현 방법입니다.
 
 
 아래는 지수함수의 특성으로 인해 overflow나 underflow를 막기 위해
 
 분모가 되는 sum_exp_x에 1e-10와 같은 작은 값을 더하고 overflow를 막기 위해 벡터중 가장큰 값을 나누게 됩니다. 
+[https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Exp.svg/2560px-Exp.svg.png](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Exp.svg/2560px-Exp.svg.png)
 
 ```
 def softmax_max(x):
