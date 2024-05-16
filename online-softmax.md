@@ -1,5 +1,4 @@
 
-![image](https://github.com/beyondnlp/nlp/assets/8263078/ec379f1c-d1ab-4aae-bacc-b9b9ac56cfe7)
 https://github.com/karpathy/llama2.c/blob/b3c4b6c3c4bbff42e5211293280307019368ccb5/run.c#L197
 
 위 코드는 karpathy가 만든 llama2.c 코드 중 softmax를 구현부입니다.
