@@ -129,4 +129,3 @@ sum=sum*a + b로 계산되는데
 a=old_max - new_max로 계산하는데
 위에서 언급한 차이가 여기서 계산이 된다고 보면 된다.
 
-old_max-nex_max가 계산되는 순간
