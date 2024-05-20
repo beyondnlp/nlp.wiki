@@ -132,4 +132,6 @@ a=old_max - new_max로 계산
 - 즉 exp(a)는 항상 1 이상을 갖게된다
 - 만약 old_max와 new_max가 같으면(업데이트가 없으면) exp(a)는 1이 된다
 - 현재값만 new_max로 계산하려 더한다.
-- 업데이트가 되면, new_max가 커지면 old_max와의 차이만큼 sum에 값이 추가되는 로직이다.
+- 업데이트가 되면, new_max가 커지면 old_max와의 차이만큼 sum에 곱해진 값이 sum에 다시 추가되는 로직이다.
+
+
