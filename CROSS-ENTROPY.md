@@ -1,3 +1,8 @@
+* torch.exp()를 사용하는 이유
+  : focal_loss에 보면 torch.exp()를 사용하는 경우가 있다. 지수함수는 아래와 같이 모든 y값이 0 이상이다. 따라서 음수와 양수가 있는 값을 모두 양수로 치환할때 torch.exp()를 적용해 준다.
+![image](https://github.com/user-attachments/assets/70873eb6-ba77-4030-9633-b3e563c80fd7)
+
+
 * 골빈해커의 3분 딥러닝 ( 63 page 참고 )
 ```
 정답(Y)이 아래와 같고
