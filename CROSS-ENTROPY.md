@@ -64,10 +64,17 @@ print(f"loss1 : {loss1}")
 print(f"loss2 : {loss2}")
 print(f"loss3 : {loss2}")
 
-
 ```
 
 
+
+
+* numpy array slicing
+  idx1=[0, 1]
+  idx2=[3, 5]  
+  prob[ idx1, idx2]
+  => prob[0,3]
+  => prob[1,5]
 
 * 골빈해커의 3분 딥러닝 ( 63 page 참고 )
 ```
