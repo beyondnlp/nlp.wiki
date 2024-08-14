@@ -40,10 +40,30 @@ def cross_entropy2( prob, answer ):
     loss = loss/len(answer)
     return loss
 
+def cross_entropy3(y, t):
+
+    y = np.array(y)
+    t = np.array(t)
+    if y.ndim == 1:
+        t = t.reshape(1, t.size)
+        y = y.reshape(1, y.size)
+
+    # 훈련 데이터가 원-핫 벡터라면 정답 레이블의 인덱스로 반환
+    if t.size == y.size:
+        t = t.argmax(axis=1)
+
+    batch_size = y.shape[0]
+
+  
+    return -np.sum(np.log(y[np.arange(batch_size), t] + 1e-7)) / batch_size
+
 loss1 = cross_entropy1( prob, answer );
 loss2 = cross_entropy2( prob, answer );
+loss3 = cross_entropy3( prob, answer );
 print(f"loss1 : {loss1}")
 print(f"loss2 : {loss2}")
+print(f"loss3 : {loss2}")
+
 
 ```
 
