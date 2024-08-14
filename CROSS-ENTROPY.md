@@ -4,6 +4,51 @@
 ![image](https://github.com/user-attachments/assets/70873eb6-ba77-4030-9633-b3e563c80fd7)
 
 
+```
+import random
+import torch
+import torch.nn as nn
+import numpy as np
+
+
+answer=[1,5]
+prob=[]
+for i in range( 2 ):
+    plist=[]
+    for j in range(10):
+        rand = random.random()
+        plist.append( rand )
+    prob.append(plist)
+
+
+def cross_entropy1( prob, answer ):
+    output = torch.Tensor( prob )
+    target = torch.LongTensor(answer)
+    criterion = nn.CrossEntropyLoss()
+    loss = criterion(output, target)
+    return loss
+
+
+
+def cross_entropy2( prob, answer ):
+    loss=0
+    for i in range( len(answer) ):
+        target = answer[i]
+        output = prob[i]
+        idx = target
+        loss += np.log(sum(np.exp(output))) - output[idx]
+    loss = loss/len(answer)
+    return loss
+
+loss1 = cross_entropy1( prob, answer );
+loss2 = cross_entropy2( prob, answer );
+print(f"loss1 : {loss1}")
+print(f"loss2 : {loss2}")
+
+```
+
+
+
 * 골빈해커의 3분 딥러닝 ( 63 page 참고 )
 ```
 정답(Y)이 아래와 같고
