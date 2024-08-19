@@ -35,6 +35,14 @@
         [False, True]])
         ```
       * [torch.numel()](https://github.com/beyondnlp/nlp/wiki/torch.numel())
+        ```
+        >>> a = torch.randn(1, 2, 3, 4, 5)
+        >>> torch.numel(a)
+        120
+        >>> a = torch.zeros(4,4)
+        >>> torch.numel(a)
+        16
+        ```
       * [torch.gather()](https://github.com/beyondnlp/nlp/wiki/torch.gather())
       * [torch.clamp()](https://github.com/beyondnlp/nlp/wiki/torch.clamp())
       * [torch.masked_fill()](https://github.com/beyondnlp/nlp/wiki/torch.masked_fill())
