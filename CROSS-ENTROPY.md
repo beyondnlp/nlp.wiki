@@ -66,7 +66,7 @@ print(f"loss3 : {loss2}")
 
 ```
 
-
+* hf compute_loss : https://github.com/huggingface/transformers/blob/v4.44.0/src/transformers/trainer.py#L3353
 
 
 * numpy array slicing
