@@ -62,3 +62,16 @@
         tensor([-1.0000,  0.1734,  0.3333,  1.0000])
         ```
       * [torch.masked_fill()](https://github.com/beyondnlp/nlp/wiki/torch.masked_fill())
+        ```
+        import torch
+        import torch.nn.functional as F
+        
+        sample=torch.FloatTEnsor([[1,2,3], [ 4,5,6]] )
+        masked = torch.FloatTensor([[0, 1, 1], [1, 0, 1]] )
+        out = sample.masked_fill(mask == 0, 10)
+        print(out)
+        # tensor([[ 10.000, 2.0000,  3.0000 ],
+                  [ 4.0000, 10.0000, 6.0000 ]] )
+        
+ 
+        ```
