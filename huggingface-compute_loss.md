@@ -90,6 +90,7 @@
             labels = labels.unsqueeze(-1)
 
         padding_mask = labels.eq(self.ignore_index)
+        # ignore_index(-100)인 것만 True로 아닌 것은  False로
         # padding_mask :  tensor([[True],  [True], [True],
         # ...,
         # [True], [True],[True]], device='cuda:0')
@@ -99,6 +100,7 @@
         # In case the ignore_index is -100, the gather will fail, so we replace labels by 0. The padding_mask
         # will ignore them in any case.
         labels.clamp_min_(0)
+        # 0이하의 값은 0으로 치환한다
         # lamp label:   tensor([[0], [0], [0],
         # ...,
         # [0], [0], [0]], device='cuda:0')
