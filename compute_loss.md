@@ -35,6 +35,7 @@
         [False, True]])
         ```
       * [torch.numel()](https://github.com/beyondnlp/nlp/wiki/torch.numel())
+        * tensor의 element의 개숫
         ```
         >>> a = torch.randn(1, 2, 3, 4, 5)
         >>> torch.numel(a)
