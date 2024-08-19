@@ -9,7 +9,7 @@
         log_probs = -torch.nn.functional.log_softmax(logits, dim=-1)
         if labels.dim() == log_probs.dim() - 1:
             labels = labels.unsqueeze(-1)
-
+Q
         padding_mask = labels.eq(self.ignore_index)
         # In case the ignore_index is -100, the gather will fail, so we replace labels by 0. The padding_mask
         # will ignore them in any case.
@@ -76,3 +76,72 @@
         
  
         ```
+
+
+
+* commpute_loss를 분석하기 위해 코드를 찾아보면 아래의 함수 호출이 메인인 것을 알수 있다.
+  * compute_loss : 
+    ```python
+
+    def __call__(self, model_output, labels):
+        logits = model_output["logits"] if isinstance(model_output, dict) else model_output[0]
+        log_probs = -torch.nn.functional.log_softmax(logits, dim=-1)
+        if labels.dim() == log_probs.dim() - 1:
+            labels = labels.unsqueeze(-1)
+
+        padding_mask = labels.eq(self.ignore_index)
+        # padding_mask :  tensor([[True],  [True], [True],
+        # ...,
+        # [True], [True],[True]], device='cuda:0')
+
+ 
+
+        # In case the ignore_index is -100, the gather will fail, so we replace labels by 0. The padding_mask
+        # will ignore them in any case.
+        labels.clamp_min_(0)
+        # lamp label:   tensor([[0], [0], [0],
+        # ...,
+        # [0], [0], [0]], device='cuda:0')
+ 
+
+        nll_loss = log_probs.gather(dim=-1, index=labels)
+        # nll_loss :  tensor([[7.0193], [7.7626], [7.5791],
+        # ...,
+        # [7.0840], [7.2005], [7.5168]], device='cuda:0', grad_fn=<GatherBackward0>)
+
+
+
+        smoothed_loss = log_probs.sum(dim=-1, keepdim=True)
+        # smoothed_loss :  tensor([[1896513.1250], [1970930.8750], [1950668.2500],
+        # ...,
+        # [1780925.7500], [1792207.0000], [1794247.5000]], device='cuda:0', grad_fn=<SumBackward1>)
+
+
+
+        nll_loss.masked_fill_(padding_mask, 0.0)
+        # tensor([[0.], [0.], [0.],
+        # ...,
+        # [0.], [0.], [0.]], device='cuda:0', grad_fn=<MaskedFillBackward0>)
+
+
+
+        smoothed_loss.masked_fill_(padding_mask, 0.0)
+
+        # Take the mean over the label dimensions, then divide by the number of active elements (i.e. not-padded):
+        num_active_elements = padding_mask.numel() - padding_mask.long().sum()
+        # num_act :  tensor(407, device='cuda:0')
+
+
+        nll_loss = nll_loss.sum() / num_active_elements
+        # nll_loss.sum()/num_act :  tensor(11.9873, device='cuda:0', grad_fn=<DivBackward0>)
+
+
+
+        smoothed_loss = smoothed_loss.sum() / (num_active_elements * log_probs.shape[-1])
+        #  smoothed_loss :  tensor(15.4860, device='cuda:0', grad_fn=<DivBackward0>)
+
+
+        return (1 - self.epsilon) * nll_loss + self.epsilon * smoothed_loss
+        # tensor(12.3371, device='cuda:0', grad_fn=<AddBackward0>)
+
+    ```  
