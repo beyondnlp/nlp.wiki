@@ -28,7 +28,7 @@
     ```  
 
     * 주요 함수
-      * [numel()](https://github.com/beyondnlp/nlp/wiki/numel())
-      * [gather()](https://github.com/beyondnlp/nlp/wiki/gather())
-      * [clamp()](https://github.com/beyondnlp/nlp/wiki/clamp())
-      * [masked_fill()](https://github.com/beyondnlp/nlp/wiki/masked_fill())
+      * [torch.numel()](https://github.com/beyondnlp/nlp/wiki/torch.numel())
+      * [torch.gather()](https://github.com/beyondnlp/nlp/wiki/torch.gather())
+      * [torch.clamp()](https://github.com/beyondnlp/nlp/wiki/torch.clamp())
+      * [torch.masked_fill()](https://github.com/beyondnlp/nlp/wiki/torch.masked_fill())
