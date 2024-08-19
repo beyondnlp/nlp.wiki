@@ -50,4 +50,15 @@
         out[i][j][k] = input[i][j][index[i][j][k]]  # if dim == 2        
         ```
       * [torch.clamp()](https://github.com/beyondnlp/nlp/wiki/torch.clamp())
+        ```
+        >>> a = torch.randn(4)
+        >>> a
+        tensor([-1.7120,  0.1734, -0.0478, -0.0922])
+        >>> torch.clamp(a, min=-0.5, max=0.5)
+        tensor([-0.5000,  0.1734, -0.0478, -0.0922])
+
+        >>> min = torch.linspace(-1, 1, steps=4)
+        >>> torch.clamp(a, min=min)
+        tensor([-1.0000,  0.1734,  0.3333,  1.0000])
+        ```
       * [torch.masked_fill()](https://github.com/beyondnlp/nlp/wiki/torch.masked_fill())
