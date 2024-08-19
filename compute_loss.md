@@ -29,6 +29,11 @@
 
     * 주요 함수
       * [torch.eq()](https://github.com/beyondnlp/nlp/wiki/torch.eq())
+        ```
+        >>> torch.eq(torch.tensor([[1, 2], [3, 4]]), torch.tensor([[1, 1], [4, 4]]))
+        tensor([[ True, False],
+        [False, True]])
+      ```
       * [torch.numel()](https://github.com/beyondnlp/nlp/wiki/torch.numel())
       * [torch.gather()](https://github.com/beyondnlp/nlp/wiki/torch.gather())
       * [torch.clamp()](https://github.com/beyondnlp/nlp/wiki/torch.clamp())
