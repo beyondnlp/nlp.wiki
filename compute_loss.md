@@ -67,11 +67,11 @@
         import torch.nn.functional as F
         
         sample=torch.FloatTEnsor([[1,2,3], [ 4,5,6]] )
-        masked = torch.FloatTensor([[0, 1, 1], [1, 0, 1]] )
+        masked = torch.FloatTensor([[0, 1, 1], [1, 1, 0]] )
         out = sample.masked_fill(mask == 0, 10)
         print(out)
         # tensor([[ 10.000, 2.0000,  3.0000 ],
-                  [ 4.0000, 10.0000, 6.0000 ]] )
+                  [ 4.0000, 5.0000, 10.0000 ]] )
         
  
         ```
