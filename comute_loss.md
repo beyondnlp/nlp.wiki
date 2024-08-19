@@ -26,3 +26,9 @@
         smoothed_loss = smoothed_loss.sum() / (num_active_elements * log_probs.shape[-1])
         return (1 - self.epsilon) * nll_loss + self.epsilon * smoothed_loss
     ```  
+
+    * 주요 함수
+      * numel()
+      * gather()
+      * clamp_min()
+      * masked_fill()
