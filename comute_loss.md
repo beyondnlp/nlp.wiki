@@ -28,7 +28,7 @@
     ```  
 
     * 주요 함수
-      * numel()
-      * gather()
-      * clamp_min()
-      * masked_fill()
+      * [numel()](https://github.com/beyondnlp/nlp/wiki/numel())
+      * [gather()](https://github.com/beyondnlp/nlp/wiki/gather())
+      * [clamp()](https://github.com/beyondnlp/nlp/wiki/clamp())
+      * [masked_fill()](https://github.com/beyondnlp/nlp/wiki/masked_fill())
