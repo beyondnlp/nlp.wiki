@@ -122,18 +122,59 @@
 
 * torch.gather()
   ```python
-  ARR=[ [ [1,2,3],  [ 4, 5, 6]   ], 
-        [ [7,8,9],  [10,11,12]   ]
-      ] # size=[2, 2, 3]
-  indices=[ [ [0, 1]  ],
-             [ [0, 1]  ]
-          ] # size=[2, 1, 2] 
-  output=[ [ [ 1.,  5.]   ],
-            [ [ 7., 11.]   ]
-         ] # size=[2, 1, 2]
+  import random
+  import torch
+  import torch.nn as nn
+  import numpy as np
 
-  # debug #
-  ARR.shape=[2, 2, 3]
+  arr=torch.Tensor([[[1,2,3], [4,5,6]], [[7,8,9], [10,11,12]]])
+  print(f"ARR={arr}, shape={arr.shape}")
+
+  indices = torch.arange(2).expand(2,1,2)
+  print(f"indices={indices}, shape={indices.shape}")
+
+  output1=torch.gather(arr, 1, indices )
+  print(f"output1={output1}, shape={output1.shape}")
+
+  x, y, z = arr.shape
+  print(x,y,z)
+
+  for i in range(x):
+     for j in range(y):
+         for k in range(z):
+             print(f"ARR[{i}][{j}][{k}]={arr[i][j][k]}")
+
+  x, y, z = indices.shape
+  print(x,y,z)
+
+  for i in range(x):
+     for j in range(y):
+         for k in range(z):
+             print(f"indices[{i}][{j}][{k}]={indices[i][j][k]}")
+
+
+  x, y, z = indices.shape
+  print(x,y,z)
+
+  for i in range(x):
+     for j in range(y):
+         for k in range(z):
+             dim=indices[i][j][k]
+             print(f"output[{i}][{dim}][{k}]={arr[i][dim][k]}")
+
+  ########################################################
+  ARR=tensor([[[ 1.,  2.,  3.],
+           [ 4.,  5.,  6.]],
+
+          [[ 7.,  8.,  9.],
+           [10., 11., 12.]]]), shape=torch.Size([2, 2, 3])
+  indices=tensor([[[0, 1]],
+
+          [[0, 1]]]), shape=torch.Size([2, 1, 2])
+  output1=tensor([[[ 1.,  5.]],
+
+          [[ 7., 11.]]]), shape=torch.Size([2, 1, 2])
+  arr.shape=[2,2,3]
   ARR[0][0][0]=1.0
   ARR[0][0][1]=2.0
   ARR[0][0][2]=3.0
@@ -146,12 +187,16 @@
   ARR[1][1][0]=10.0
   ARR[1][1][1]=11.0
   ARR[1][1][2]=12.0
-
-  # indices.shape=[2,1,2]
+  indices.shape=[2,1,2]
   indices[0][0][0]=0
   indices[0][0][1]=1
   indices[1][0][0]=0
   indices[1][0][1]=1
+  indices.shape=[2,1,2]
+  output[0][0][0]=1.0
+  output[0][1][1]=5.0
+  output[1][0][0]=7.0
+  output[1][1][1]=11.0
 
 
   ```
