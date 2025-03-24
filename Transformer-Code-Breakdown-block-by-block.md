@@ -125,10 +125,49 @@ class LayerNormalization(nn.Module):
         std = x.std(dim = -1, keepdim = True)
         # 입력을 정규화하고, 크기 조정 및 편향을 적용합니다.
         return self.alpha * (x-mean)/(std+self.eps) + self.bias
-
  
-
-
-
-
 ```
+
+* feedforward block
+class FeedForwardBlock(nn.Module):
+    def __init__(self,d_model:int,d_ff:int,dropout:float) -> None:
+
+        # d_model에서 d_ff 차원으로의 첫 번째 선형 변환입니다.
+        self.linear_1 = nn.Linear(d_model,d_ff)
+        # 정규화를 위한 드롭아웃 레이어.
+        self.dropout = nn.Dropout(dropout)
+        # d_ff에서 d_model 차원으로 다시 돌아가는 두 번째 선형 변환입니다.
+        self.linear_2 = nn.Linear(d_ff,d_model)
+
+    def forward(self,x):
+        # 첫 번째 선형 변환, ReLU 활성화, 드롭아웃, 두 번째 선형 변환을 적용합니다.
+        return self.linear_2(self.dropout(torch.relu(self.linear_1(x))))
+```
+
+* Residual connection class
+class ResidualConnection(nn.Module):
+    def __init__(self,features: int,dropout:float) -> None:
+
+        self.dropout = nn.Dropout(dropout)
+        self.norm = LayerNormalization(features)
+
+    def forward(self,x,sublayer):
+        # 레이어 표준, 하위 레이어, 드롭아웃, 잔여 연결을 적용합니다.
+        return x + self.dropout(sublayer(self.norm(x)))
+```
+
+
+* encoder block
+class EncoderBlock(nn.Module):
+    def __init__(self, features: int, self_attention_block: MultiHeadAttentionBlock, feed_forward_block: FeedForwardBlock, dropout: float) -> None:
+
+        self.self_attention_block = self_attention_block
+        self.feed_forward_block = feed_forward_block
+        self.residual_connections = nn.ModuleList([ResidualConnection(features,dropout) for _ in range(2)])
+
+    def forward(self,x,src_mask):
+        x = self.residual_connections[0](x,lambda x: self.self_attention_block(x,x,x,src_mask))
+        x = self.residual_connections[1](x, self.feed_forward_block)
+        return x
+
+
